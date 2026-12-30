@@ -61,6 +61,16 @@ p { text-wrap: pretty; max-width: 62ch; }
 .lingua { min-width: 44px; min-height: 44px; font-weight: 600; border-radius: 8px; }
 .lingua:hover { color: var(--ouro); }
 
+/* faixa da promoção */
+.faixa { position: fixed; inset: 0 0 auto; z-index: 21; height: 48px; display: flex; align-items: center; justify-content: center; gap: 16px; padding: 0 var(--lado); color: #fff; font-weight: 600; text-decoration: none; white-space: nowrap; background: #b83c0f; }
+.faixa[hidden] { display: none; }
+.faixa b { font: 700 1.625rem/1 var(--titulo); font-variant-numeric: tabular-nums; }
+.promo .topo { top: 48px; }
+.promo .capa { padding-top: 164px; }
+.antes { font: 600 clamp(1.75rem, 3vw, 2.5rem)/1 var(--titulo); margin-top: 28px; opacity: .72; }
+.antes[hidden] { display: none; }
+.antes:not([hidden]) + .valor { margin-top: 6px; }
+
 /* botoes */
 .botoes { display: flex; flex-wrap: wrap; gap: 12px; }
 .bt-itch:active { scale: .98; }
@@ -240,6 +250,10 @@ footer { padding: 36px var(--lado) 44px; display: flex; flex-wrap: wrap; gap: 8p
 @media (max-width: 860px) {
   .topo nav { display: none; }
   .capa { display: flex; flex-direction: column; gap: 24px; padding-top: 84px; padding-bottom: 8px; }
+  .promo .capa { padding-top: 132px; }
+  .promo .motor { top: 112px; }
+  .faixa { gap: 10px; }
+  .faixa .so-largo { display: none; }
   .tela { order: -1; margin: 0; }
   .tocar { top: 42%; min-height: 56px; padding: 0 22px 0 16px; font-size: 1.25rem; }
   .chamada, .oficina { grid-template-columns: minmax(0, 1fr); }
@@ -280,6 +294,7 @@ footer { padding: 36px var(--lado) 44px; display: flex; flex-wrap: wrap; gap: 8p
 <body>
 <a class="pular" href="#conteudo" data-t="pular">Pular para o conteúdo</a>
 
+<a class="faixa" id="faixa" href="#comprar" hidden><span class="so-largo" data-t="fx_1">Em promoção</span><span><s data-cheio></s> <span data-preco></span></span><span class="so-largo" data-t="fx_2">Termina em</span><b id="faixa-tempo"></b></a>
 <header class="topo">
   <a class="marca" href="#inicio">Trust in the Rust</a>
   <nav aria-label="Seções" data-ta="nav">
@@ -426,6 +441,7 @@ Ache seu filho.</p>
   <div>
     <h2 class="vem" data-t="c_t">Pegue a chave inglesa. Seu filho está lá fora.</h2>
     <p data-t="c_1">Você paga uma vez e joga. Sem moeda paga, sem anúncio e sem espera artificial.</p>
+    <p class="antes" id="antes" hidden><s data-cheio></s></p>
     <p class="valor" data-preco>US$ 4,95</p>
     <ul class="vem-junto">
       <li data-t="i1">Quatro planetas para explorar a pé, de moto ou montado</li>
@@ -529,6 +545,7 @@ const EN = {
   c_t: "Grab the wrench. Your son is out there.", c_1: "Pay once and play. No paid currency, no ads, no artificial waiting.",
   x_1: "The Alvorada is sitting in the barn, waiting for someone who can handle a wrench.", x_2: "I want to fix that ship",
   i1: "Four planets to explore on foot, by hover bike or riding a creature", i2: "A whole ship to fly and repair part by part", i3: "Giant bosses on land and in space", i4: "Plays offline, in English or Portuguese",
+  fx_1: "On sale", fx_2: "Ends in",
   t_d: "days", t_h: "hours", t_m: "min", t_s: "sec", sobe: "On sale. Back to {p} in",
   q_t: "Before you buy", q1: "Will it run on my PC?", q1r: "You need 64-bit Windows and a graphics card with Vulkan. We tested it on an NVIDIA GeForce GTX 1080. We have not tested weaker cards yet.",
   q2: "Is the game finished?", q2r: "Not yet. This is an alpha: you can play it, but you may run into bugs and things that will still change. Tell us on Discord what you think and what broke.",
@@ -572,11 +589,16 @@ function avisa(e) {
 const dolar = n => "US$ " + (lingua === "pt" ? n.toFixed(2).replace(".", ",") : n.toFixed(2));
 const ligado = () => cheio > preco && fim > Date.now();
 function conta() {
-  $("#relogio").hidden = !ligado();
+  $("#relogio").hidden = $("#faixa").hidden = $("#antes").hidden = !ligado();
+  document.documentElement.classList.toggle("promo", ligado());
   if (!ligado()) return;
   $("#relogio-texto").textContent = (lingua === "pt" ? PT : EN).sobe.replace("{p}", dolar(cheio));
-  const t = Math.floor((fim - Date.now()) / 1000);
-  [t / 86400, t / 3600 % 24, t / 60 % 60, t % 60].forEach((n, i) => $(`[data-r="${i}"]`).textContent = String(Math.floor(n)).padStart(2, "0"));
+  // em português, o preço riscado também mostra o valor aproximado em reais
+  $$("[data-cheio]").forEach(e => e.textContent = dolar(cheio));
+  if (lingua === "pt") $("#antes s").textContent += ` (cerca de R$ ${Math.round(cheio * DOLAR)})`;
+  const t = Math.floor((fim - Date.now()) / 1000), dd = n => String(Math.floor(n)).padStart(2, "0");
+  $("#faixa-tempo").textContent = (t >= 86400 ? Math.floor(t / 86400) + "d " : "") + [t / 3600 % 24, t / 60 % 60, t % 60].map(dd).join(":");
+  [t / 86400, t / 3600 % 24, t / 60 % 60, t % 60].forEach((n, i) => $(`[data-r="${i}"]`).textContent = dd(n));
 }
 const zona = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
 const brasil = /^(Brazil\/|America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Belem|Maceio|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Santarem|Araguaina|Noronha|Eirunepe)$)/.test(zona);
