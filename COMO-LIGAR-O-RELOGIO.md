@@ -1,6 +1,6 @@
-# Como ligar o relógio e a queda de preço
+# Como ligar o relógio
 
-O visual já está no site, desligado: faixa laranja no topo, preço normal riscado e relógio.
+A faixa e o preço antigo riscado já aparecem no site. O relógio está pronto, mas desligado.
 Para ver como fica, abra http://localhost:5190/previa.html (precisa do Claude aberto).
 
 Há dois jeitos de ligar. Use um de cada vez.
@@ -47,11 +47,7 @@ A sua hora fica guardada no navegador. Para recomeçar, abra o site numa aba an�
 - Se a sua 1 hora já passou, o relógio não volta. Teste numa aba anônima.
 - Se há uma promoção sem cupom ativa, ela vale no lugar da 1 hora por pessoa.
 
-## Mudar os preços
+## Preço riscado
 
-| Preço normal | Desconto | Com desconto |
-|---|---|---|
-| US$ 4,98 | 1% | cerca de US$ 4,93 |
-| US$ 9,90 | 50% | US$ 4,95 |
-
-O preço riscado sai sempre do itch.io, então é o que a pessoa paga de verdade sem o desconto.
+Sem o relógio, o riscado é o preço antigo, na linha `const ANTIGO = 10;` do `index.html`. Use `0` para esconder.
+Com o relógio ligado, o riscado passa a ser o preço normal que está no itch.io, porque é para ele que o preço volta.

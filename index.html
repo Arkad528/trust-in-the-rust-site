@@ -307,7 +307,7 @@ footer { padding: 36px var(--lado) 44px; display: flex; flex-wrap: wrap; gap: 8p
 <body>
 <a class="pular" href="#conteudo" data-t="pular">Pular para o conteúdo</a>
 
-<a class="faixa" id="faixa" href="#comprar" hidden><span class="so-largo" data-t="fx_1">Em promoção</span><span><s data-cheio></s> <span data-preco></span></span><span class="so-largo" data-t="fx_2">Termina em</span><b id="faixa-tempo"></b></a>
+<a class="faixa" id="faixa" href="#comprar" hidden><span class="so-largo" data-t="fx_3" id="fx-novo">Preço novo</span><span class="so-largo com-prazo" data-t="fx_1">Em promoção</span><span><s data-cheio></s> <span data-preco></span></span><span class="so-largo com-prazo" data-t="fx_2">Termina em</span><b class="com-prazo" id="faixa-tempo"></b></a>
 <header class="topo">
   <a class="marca" href="#inicio">Trust in the Rust</a>
   <nav aria-label="Seções" data-ta="nav">
@@ -344,7 +344,7 @@ footer { padding: 36px var(--lado) 44px; display: flex; flex-wrap: wrap; gap: 8p
       <div>
       <p class="sub vem" data-t="sub">Pouse em quatro planetas com uma nave velha que você mesmo conserta, peça por peça, seguindo as cartas do seu filho.</p>
       <div class="botoes vem" style="margin-top:24px">
-        <a class="bt bt-itch" data-itch href="#comprar"><b data-t="b_itch">Comprar e jogar</b><span><span data-preco>US$ 4,95</span> <span data-t="no_itch">no itch.io</span></span></a>
+        <a class="bt bt-itch" data-itch href="#comprar"><b data-t="b_itch">Comprar e jogar</b><span><s data-cheio hidden></s> <span data-preco>US$ 4,95</span> <span data-t="no_itch">no itch.io</span></span></a>
         <span class="bt bt-steam"><b>Steam</b><span data-t="b_steam">Em breve</span></span>
       </div>
       <p class="so-pc vem" data-t="pc">Só para PC com Windows 64 bits. Não roda em celular, tablet ou navegador.</p>
@@ -467,7 +467,7 @@ footer { padding: 36px var(--lado) 44px; display: flex; flex-wrap: wrap; gap: 8p
       <div role="timer"><span><b data-r="0"></b><i data-t="t_d">dias</i></span><span><b data-r="1"></b><i data-t="t_h">horas</i></span><span><b data-r="2"></b><i data-t="t_m">min</i></span><span><b data-r="3"></b><i data-t="t_s">seg</i></span></div>
     </div>
     <div class="botoes">
-      <a class="bt bt-itch" data-itch href="#comprar"><b data-t="b_itch">Comprar e jogar</b><span><span data-preco>US$ 4,95</span> <span data-t="no_itch">no itch.io</span></span></a>
+      <a class="bt bt-itch" data-itch href="#comprar"><b data-t="b_itch">Comprar e jogar</b><span><s data-cheio hidden></s> <span data-preco>US$ 4,95</span> <span data-t="no_itch">no itch.io</span></span></a>
       <span class="bt bt-steam"><b>Steam</b><span data-t="b_steam">Em breve</span></span>
     </div>
     <p class="preco-nota" data-t="c_nota">O itch.io cobra em dólar. No Brasil dá cerca de R$ {r}, conforme o câmbio do dia.</p>
@@ -532,6 +532,8 @@ const DISCORD = "https://discord.gg/UdGhByU2EG";
 // Preço em dólar. Com o endereço do itch.io acima preenchido, o site lê o preço e a promoção de lá sozinho,
 // e o cronômetro aparece enquanto a promoção durar. Este valor só vale até lá, ou se o itch.io não responder.
 let preco = 4.95, cheio = 0, fim = 0;
+// Preço pelo qual o jogo já foi vendido. Aparece riscado, sem prazo. Use 0 para não mostrar.
+const ANTIGO = 10;
 // Oferta de 1 hora por pessoa, contada da primeira visita (a hora fica guardada no localStorage).
 // CUPOM é o endereço da promoção com "Coupon code" criada no itch.io. Vazio, não há oferta.
 // Só liga se o preço normal no itch.io for maior que COM_CUPOM. Passada a hora, o site volta ao preço normal.
@@ -575,7 +577,7 @@ const EN = {
   c_t: "Grab the wrench. Your son is out there.", c_1: "You pay once. There are no in-game purchases or ads.",
   x_1: "The Alvorada is sitting in the barn, waiting for someone who can handle a wrench.", x_2: "I want to fix that ship",
   i1: "Four planets to explore on foot, by hover bike or riding a creature", i2: "A whole ship to fly and repair part by part", i3: "Giant bosses on land and in space", i4: "Plays offline, in English or Portuguese",
-  fx_1: "On sale", fx_2: "Ends in",
+  fx_3: "New price", fx_1: "On sale", fx_2: "Ends in",
   t_d: "days", t_h: "hours", t_m: "min", t_s: "sec", sobe: "On sale. Back to {p} in",
   q_t: "Before you buy", q1: "Will it run on my PC?", q1r: "You need 64-bit Windows and a graphics card with Vulkan. We tested it on an NVIDIA GeForce GTX 1080. We have not tested weaker cards yet.",
   q2: "Is the game finished?", q2r: "Not yet. This is an alpha: you can play it, but you may run into bugs and things that will still change. Tell us on Discord what you think and what broke.",
@@ -632,13 +634,17 @@ function conta() {
     $$("[data-itch]").forEach(a => a.href = ITCH + "/purchase");
     traduz(lingua); return;
   }
-  $("#relogio").hidden = $("#faixa").hidden = $("#antes").hidden = !ligado();
-  document.documentElement.classList.toggle("promo", ligado());
+  // sem promoção com prazo, o riscado é o preço antigo e o relógio fica escondido
+  const riscado = ligado() ? cheio : ANTIGO > preco ? ANTIGO : 0;
+  $("#faixa").hidden = $("#antes").hidden = !riscado;
+  document.documentElement.classList.toggle("promo", !!riscado);
+  $$("[data-cheio]").forEach(e => { e.hidden = !riscado; e.textContent = dolar(riscado); });
+  // em português, o preço riscado também mostra o valor aproximado em reais
+  if (lingua === "pt") $("#antes s").textContent += ` (cerca de R$ ${Math.round(riscado * DOLAR)})`;
+  $("#relogio").hidden = !ligado(); $("#fx-novo").hidden = ligado();
+  $$(".com-prazo").forEach(e => e.hidden = !ligado());
   if (!ligado()) return;
   $("#relogio-texto").textContent = (lingua === "pt" ? PT : EN).sobe.replace("{p}", dolar(cheio));
-  // em português, o preço riscado também mostra o valor aproximado em reais
-  $$("[data-cheio]").forEach(e => e.textContent = dolar(cheio));
-  if (lingua === "pt") $("#antes s").textContent += ` (cerca de R$ ${Math.round(cheio * DOLAR)})`;
   const t = Math.floor((fim - Date.now()) / 1000), dd = n => String(Math.floor(n)).padStart(2, "0");
   $("#faixa-tempo").textContent = (t >= 86400 ? Math.floor(t / 86400) + "d " : "") + [t / 3600 % 24, t / 60 % 60, t % 60].map(dd).join(":");
   [t / 86400, t / 3600 % 24, t / 60 % 60, t % 60].forEach((n, i) => $(`[data-r="${i}"]`).textContent = dd(n));
