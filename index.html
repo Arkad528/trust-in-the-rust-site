@@ -309,7 +309,7 @@ Conserte a nave.
 Ache seu filho.</p>
       <div>
       <div class="botoes vem">
-        <a class="bt bt-itch" data-itch href="#comprar"><b data-t="b_itch">Comprar no itch.io</b><span data-preco>R$ 26,99</span></a>
+        <a class="bt bt-itch" data-itch href="#comprar"><b data-t="b_itch">Comprar no itch.io</b><span data-preco>US$ 4,95</span></a>
         <span class="bt bt-steam"><b>Steam</b><span data-t="b_steam">Em breve</span></span>
       </div>
       <p class="so-pc vem" data-t="pc">Só para PC com Windows 64 bits. Não roda em celular, tablet ou navegador.</p>
@@ -376,7 +376,7 @@ Ache seu filho.</p>
   </div>
   <div class="meio">
     <p data-t="x_1">A Alvorada está no celeiro, esperando alguém que saiba usar uma chave inglesa.</p>
-    <a class="bt bt-itch" href="#comprar"><b data-t="x_2">Quero consertar essa nave</b><span data-preco>R$ 26,99</span></a>
+    <a class="bt bt-itch" href="#comprar"><b data-t="x_2">Quero consertar essa nave</b><span data-preco>US$ 4,95</span></a>
   </div>
 </section>
 
@@ -418,7 +418,7 @@ Ache seu filho.</p>
   <div>
     <h2 class="vem" data-t="c_t">Pegue a chave inglesa. Seu filho está lá fora.</h2>
     <p data-t="c_1">Você paga uma vez e joga. Sem moeda paga, sem anúncio e sem espera artificial.</p>
-    <p class="valor" data-preco>R$ 26,99</p>
+    <p class="valor" data-preco>US$ 4,95</p>
     <ul class="vem-junto">
       <li data-t="i1">Quatro planetas para explorar a pé, de moto ou montado</li>
       <li data-t="i2">Uma nave inteira para pilotar e consertar peça por peça</li>
@@ -430,10 +430,10 @@ Ache seu filho.</p>
       <div role="timer"><span><b data-r="0"></b><i data-t="t_d">dias</i></span><span><b data-r="1"></b><i data-t="t_h">horas</i></span><span><b data-r="2"></b><i data-t="t_m">min</i></span><span><b data-r="3"></b><i data-t="t_s">seg</i></span></div>
     </div>
     <div class="botoes">
-      <a class="bt bt-itch" data-itch href="#comprar"><b data-t="b_itch">Comprar no itch.io</b><span data-preco>R$ 26,99</span></a>
+      <a class="bt bt-itch" data-itch href="#comprar"><b data-t="b_itch">Comprar no itch.io</b><span data-preco>US$ 4,95</span></a>
       <span class="bt bt-steam"><b>Steam</b><span data-t="b_steam">Em breve</span></span>
     </div>
-    <p class="preco-nota" data-t="c_nota">R$ 26,99 no Brasil. US$ 6 nos outros países.</p>
+    <p class="preco-nota" data-t="c_nota">O itch.io cobra em dólar. No Brasil dá cerca de R$ {r}, conforme o câmbio do dia.</p>
     <p class="so-pc" data-t="pc">Só para PC com Windows 64 bits. Não roda em celular, tablet ou navegador.</p>
     <p class="aviso" role="status" data-aviso></p>
   </div>
@@ -461,7 +461,7 @@ Ache seu filho.</p>
 </section>
 </main>
 
-<div class="fixa" id="fixa"><b data-preco>R$ 26,99</b><a href="#comprar" data-t="n4">Comprar</a></div>
+<div class="fixa" id="fixa"><b data-preco>US$ 4,95</b><a href="#comprar" data-t="n4">Comprar</a></div>
 
 <footer>
   <span>Trust in the Rust (alpha)</span>
@@ -483,10 +483,10 @@ Ache seu filho.</p>
 const ITCH = "";
 // Cole aqui o convite do Discord. Vazio, o ícone só avisa que a comunidade abre em breve.
 const DISCORD = "https://discord.gg/UdGhByU2EG";
-// Cronômetro do preço. Só aparece com data e preço novo preenchidos, e some sozinho quando a data passa.
-// Use uma data de verdade: no fim dela, o preço precisa mudar mesmo (aqui e no itch.io).
-// Exemplo: { fim: "2027-01-31T23:59:59-03:00", br: "R$ 34,99", us: "US$ 8" }
-const OFERTA = { fim: "", br: "", us: "" };
+// Preço em dólar. Com o endereço do itch.io acima preenchido, o site lê o preço e a promoção de lá sozinho,
+// e o cronômetro aparece enquanto a promoção durar. Este valor só vale até lá, ou se o itch.io não responder.
+let preco = 4.95, cheio = 0, fim = 0;
+const DOLAR = 5.68;                     // câmbio usado no "cerca de R$"
 
 const EN = {
   titulo: "Trust in the Rust | Explore planets freely. Fix the ship. Find your son.",
@@ -521,13 +521,13 @@ const EN = {
   c_t: "Grab the wrench. Your son is out there.", c_1: "Pay once and play. No paid currency, no ads, no artificial waiting.",
   x_1: "The Alvorada is sitting in the barn, waiting for someone who can handle a wrench.", x_2: "I want to fix that ship",
   i1: "Four planets to explore on foot, by hover bike or riding a creature", i2: "A whole ship to fly and repair part by part", i3: "Giant bosses on land and in space", i4: "Plays offline, in English or Portuguese",
-  t_d: "days", t_h: "hours", t_m: "min", t_s: "sec", sobe: "Price goes up to {p} in",
+  t_d: "days", t_h: "hours", t_m: "min", t_s: "sec", sobe: "On sale. Back to {p} in",
   q_t: "Before you buy", q1: "Will it run on my PC?", q1r: "You need 64-bit Windows and a graphics card with Vulkan. We tested it on an NVIDIA GeForce GTX 1080. We have not tested weaker cards yet.",
   q2: "Is the game finished?", q2r: "Not yet. This is an alpha: you can play it, but you may run into bugs and things that will still change. Tell us on Discord what you think and what broke.",
   q3: "Are there in-game purchases?", q3r: "No. You earn the in-game money by playing, selling cargo and scrap.",
   q4: "How much space does it take?", q4r: "The download is about 750 MB. Keep 2 GB free to download and extract it.",
   q5: "Can I use a gamepad?", q5r: "Yes. It works with a gamepad or with keyboard and mouse.",
-  c_nota: "R$ 26.99 in Brazil. US$ 6 everywhere else.",
+  c_nota: "Price in US dollars, charged by itch.io.",
   f: "A game by Aero Studios", d0: "Studio",
   d1: "System", d1v: "PC only, Windows 64-bit", d2: "Players", d2v: "One", d3: "Controls", d3v: "Keyboard and mouse, or gamepad",
   d4: "Languages", d4v: "Portuguese and English", d5: "Camera", d5v: "First or third person", d6: "Tested on",
@@ -551,7 +551,7 @@ function pinta() {
 addEventListener("resize", pinta); document.fonts?.ready.then(pinta);
 
 // idioma: guarda o português que já está na página
-const PT = { titulo: document.title, dc_breve: "O Discord abre em breve.", aviso: "A venda ainda não abriu. ", aviso_l: "Entre no Discord e saiba primeiro", sobe: "O preço sobe para {p} em" };
+const PT = { titulo: document.title, dc_breve: "O Discord abre em breve.", aviso: "A venda ainda não abriu. ", aviso_l: "Entre no Discord e saiba primeiro", sobe: "Em promoção. Volta para {p} em" };
 $$("[data-t]").forEach(e => PT[e.dataset.t] = e.textContent);
 $$("[data-ta]").forEach(e => PT[e.dataset.ta] = e.getAttribute("aria-label"));
 $$("[data-tt]").forEach(e => PT[e.dataset.tt] = e.alt);
@@ -561,11 +561,12 @@ function avisa(e) {
   Object.assign(a, { href: DISCORD, target: "_blank", rel: "noopener", textContent: D.aviso_l });
   e.replaceChildren(D.aviso, a);
 }
-const fim = Date.parse(OFERTA.fim), ligado = () => OFERTA.br && OFERTA.us && fim > Date.now();
+const dolar = n => "US$ " + (lingua === "pt" ? n.toFixed(2).replace(".", ",") : n.toFixed(2));
+const ligado = () => cheio > preco && fim > Date.now();
 function conta() {
   $("#relogio").hidden = !ligado();
   if (!ligado()) return;
-  $("#relogio-texto").textContent = (lingua === "pt" ? PT : EN).sobe.replace("{p}", brasil ? OFERTA.br : OFERTA.us);
+  $("#relogio-texto").textContent = (lingua === "pt" ? PT : EN).sobe.replace("{p}", dolar(cheio));
   const t = Math.floor((fim - Date.now()) / 1000);
   [t / 86400, t / 3600 % 24, t / 60 % 60, t % 60].forEach((n, i) => $(`[data-r="${i}"]`).textContent = String(Math.floor(n)).padStart(2, "0"));
 }
@@ -580,7 +581,8 @@ function traduz(l) {
   $$("[data-t]").forEach(e => e.textContent = D[e.dataset.t]);
   $$("[data-ta]").forEach(e => e.setAttribute("aria-label", D[e.dataset.ta]));
   $$("[data-tt]").forEach(e => e.alt = D[e.dataset.tt]);
-  $$("[data-preco]").forEach(e => e.textContent = brasil ? (l === "pt" ? "R$ 26,99" : "R$ 26.99") : "US$ 6");
+  $$("[data-preco]").forEach(e => e.textContent = dolar(preco));
+  $("[data-t=c_nota]").textContent = D.c_nota.replace("{r}", Math.round(preco * DOLAR));
   $$("[data-aviso]").forEach(e => { if (e.textContent) avisa(e); });
   conta();
   const b = $("#lingua");
@@ -596,7 +598,14 @@ $$("[data-itch]").forEach(a => {
   if (ITCH) { a.href = ITCH; return; }
   a.onclick = ev => { ev.preventDefault(); avisa($("[data-aviso]", a.closest("section"))); };
 });
-if (ligado()) setInterval(conta, 1000);
+setInterval(conta, 1000);
+if (ITCH) fetch(ITCH.replace(/\/$/, "") + "/data.json").then(r => r.json()).then(d => {
+  const n = t => parseFloat(String(t).replace(/[^\d.]/g, "")) || 0;
+  if (!/^\$/.test(d.price)) return;
+  preco = n(d.price);
+  if (d.sale) { cheio = n(d.original_price); fim = Date.parse(d.sale.end_date.replace(" ", "T") + "Z"); }
+  traduz(lingua);
+}).catch(() => {});
 
 // barra de compra do celular: some quando já há um botão de compra na tela
 const naTela = new Set();
