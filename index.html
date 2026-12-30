@@ -480,7 +480,7 @@ Ache seu filho.</p>
 
 <script>
 // Cole aqui o endereço da página do jogo no itch.io. Vazio, o botão só avisa que a venda ainda não abriu.
-const ITCH = "";
+const ITCH = "https://aerostudios.itch.io/trust-the-rust";
 // Cole aqui o convite do Discord. Vazio, o ícone só avisa que a comunidade abre em breve.
 const DISCORD = "https://discord.gg/UdGhByU2EG";
 // Preço em dólar. Com o endereço do itch.io acima preenchido, o site lê o preço e a promoção de lá sozinho,
@@ -595,11 +595,20 @@ traduz(/^pt/i.test(navigator.language) || brasil ? "pt" : "en");
 
 // compra
 $$("[data-itch]").forEach(a => {
-  if (ITCH) { a.href = ITCH; return; }
+  if (ITCH) {
+    a.href = ITCH + "/purchase"; a.target = "_blank"; a.rel = "noopener";
+    // no computador o pagamento abre numa janela por cima; se o navegador bloquear, vale o link
+    a.onclick = ev => {
+      if (innerWidth < 861 || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+      const w = window.open(ITCH + "/purchase?popup=1", "purchase", `width=680,height=560,left=${(screen.width - 680) / 2},top=${(screen.height - 560) / 2}`);
+      if (w) { ev.preventDefault(); w.focus(); }
+    };
+    return;
+  }
   a.onclick = ev => { ev.preventDefault(); avisa($("[data-aviso]", a.closest("section"))); };
 });
 setInterval(conta, 1000);
-if (ITCH) fetch(ITCH.replace(/\/$/, "") + "/data.json").then(r => r.json()).then(d => {
+if (ITCH) fetch(ITCH + "/data.json").then(r => r.json()).then(d => {
   const n = t => parseFloat(String(t).replace(/[^\d.]/g, "")) || 0;
   if (!/^\$/.test(d.price)) return;
   preco = n(d.price);
