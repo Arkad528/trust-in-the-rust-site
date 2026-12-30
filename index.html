@@ -344,7 +344,7 @@ footer { padding: 36px var(--gutter) 44px; display: flex; flex-wrap: wrap; gap: 
       <div>
       <p class="subhead reveal" data-t="subhead">Pouse em quatro planetas com uma nave velha que você mesmo conserta, peça por peça, seguindo as cartas do seu filho.</p>
       <div class="buttons reveal" style="margin-top:24px">
-        <a class="btn btn-itch" data-itch href="#buy"><b data-t="b_itch">Comprar e jogar</b><span><s data-full-price hidden></s> <span data-price>US$ 4,95</span> <span data-t="on_itch">no itch.io</span></span></a>
+        <a class="btn btn-itch" data-itch href="#buy"><b data-t="b_itch">Comprar e jogar</b><span><s data-full-price hidden></s> <span data-price>R$ 28,12</span> <span data-t="on_itch">no itch.io</span></span></a>
         <span class="btn btn-steam"><b>Steam</b><span data-t="b_steam">Em breve</span></span>
       </div>
       <p class="pc-only reveal" data-t="pc">Só para PC com Windows 64 bits. Não roda em celular, tablet ou navegador.</p>
@@ -412,7 +412,7 @@ footer { padding: 36px var(--gutter) 44px; display: flex; flex-wrap: wrap; gap: 
   </div>
   <div class="mid-cta">
     <p data-t="x_1">A Alvorada está no celeiro, esperando alguém que saiba usar uma chave inglesa.</p>
-    <a class="btn btn-itch" href="#buy"><b data-t="x_2">Quero consertar essa nave</b><span data-price>US$ 4,95</span></a>
+    <a class="btn btn-itch" href="#buy"><b data-t="x_2">Quero consertar essa nave</b><span data-price>R$ 28,12</span></a>
   </div>
 </section>
 
@@ -455,7 +455,7 @@ footer { padding: 36px var(--gutter) 44px; display: flex; flex-wrap: wrap; gap: 
     <h2 class="reveal" data-t="c_t">Pegue a chave inglesa. Seu filho está lá fora.</h2>
     <p data-t="c_1">Você paga uma vez. Não tem compra dentro do jogo nem anúncio.</p>
     <p class="old-price" id="old-price" hidden><s data-full-price></s></p>
-    <p class="current-price" data-price>US$ 4,95</p>
+    <p class="current-price" data-price>R$ 28,12</p>
     <ul class="included">
       <li data-t="i1">Quatro planetas para explorar a pé, de moto ou montado</li>
       <li data-t="i2">Uma nave inteira para pilotar e consertar peça por peça</li>
@@ -467,10 +467,10 @@ footer { padding: 36px var(--gutter) 44px; display: flex; flex-wrap: wrap; gap: 
       <div role="timer"><span><b data-part="0"></b><i data-t="t_d">dias</i></span><span><b data-part="1"></b><i data-t="t_h">horas</i></span><span><b data-part="2"></b><i data-t="t_m">min</i></span><span><b data-part="3"></b><i data-t="t_s">seg</i></span></div>
     </div>
     <div class="buttons">
-      <a class="btn btn-itch" data-itch href="#buy"><b data-t="b_itch">Comprar e jogar</b><span><s data-full-price hidden></s> <span data-price>US$ 4,95</span> <span data-t="on_itch">no itch.io</span></span></a>
+      <a class="btn btn-itch" data-itch href="#buy"><b data-t="b_itch">Comprar e jogar</b><span><s data-full-price hidden></s> <span data-price>R$ 28,12</span> <span data-t="on_itch">no itch.io</span></span></a>
       <span class="btn btn-steam"><b>Steam</b><span data-t="b_steam">Em breve</span></span>
     </div>
-    <p class="price-note" data-t="c_note">O itch.io cobra em dólar. No Brasil dá cerca de R$ {r}, conforme o câmbio do dia.</p>
+    <p class="price-note" data-t="c_note">Valor aproximado. O itch.io cobra em dólar (US$ {usd}), e o total em reais depende do câmbio e das taxas do seu cartão.</p>
     <p class="pc-only" data-t="pc">Só para PC com Windows 64 bits. Não roda em celular, tablet ou navegador.</p>
     <p class="notice" role="status" data-notice></p>
   </div>
@@ -507,7 +507,7 @@ footer { padding: 36px var(--gutter) 44px; display: flex; flex-wrap: wrap; gap: 
 </section>
 </main>
 
-<div class="sticky-buy" id="sticky-buy"><b data-price>US$ 4,95</b><a href="#buy" data-t="n4">Comprar</a></div>
+<div class="sticky-buy" id="sticky-buy"><b data-price>R$ 28,12</b><a href="#buy" data-t="n4">Comprar</a></div>
 
 <footer>
   <span>Trust in the Rust (alpha)</span>
@@ -539,7 +539,7 @@ const OLD_PRICE = 10;
 // It only starts if the regular itch.io price is above COUPON_PRICE. After the hour, the regular price is back.
 const COUPON = "", COUPON_PRICE = 4.95;
 let inFirstHour = false;
-const BRL_PER_USD = 5.68;                     // exchange rate used for the approximate price in BRL
+const BRL_PER_USD = 5.68;                     // exchange rate for the prices in BRL; update it when the dollar moves
 
 const EN = {
   title: "Trust in the Rust | Explore planets freely. Fix the ship. Find your son.",
@@ -618,7 +618,9 @@ function showNotice(e) {
   Object.assign(a, { href: DISCORD, target: "_blank", rel: "noopener", textContent: D.notice_link });
   e.replaceChildren(D.notice, a);
 }
-const formatUsd = n => "US$ " + (lang === "pt" ? n.toFixed(2).replace(".", ",") : n.toFixed(2));
+const decimalComma = n => n.toFixed(2).replace(".", ",");
+// Portuguese shows BRL, English shows USD; itch.io always charges in USD
+const formatPrice = usd => lang === "pt" ? "R$ " + decimalComma(usd * BRL_PER_USD) : "US$ " + usd.toFixed(2);
 const saleActive = () => fullPrice > price && endsAt > Date.now();
 function startFirstHour() {
   if (!COUPON || price <= COUPON_PRICE) return;
@@ -638,13 +640,11 @@ function tick() {
   const struckPrice = saleActive() ? fullPrice : OLD_PRICE > price ? OLD_PRICE : 0;
   $("#promo-bar").hidden = $("#old-price").hidden = !struckPrice;
   document.documentElement.classList.toggle("promo", !!struckPrice);
-  $$("[data-full-price]").forEach(e => { e.hidden = !struckPrice; e.textContent = formatUsd(struckPrice); });
-  // in Portuguese, the struck price also shows the approximate value in BRL
-  if (lang === "pt") $("#old-price s").textContent += ` (cerca de R$ ${Math.round(struckPrice * BRL_PER_USD)})`;
+  $$("[data-full-price]").forEach(e => { e.hidden = !struckPrice; e.textContent = formatPrice(struckPrice); });
   $("#countdown").hidden = !saleActive(); $("#promo-new").hidden = saleActive();
   $$(".timed").forEach(e => e.hidden = !saleActive());
   if (!saleActive()) return;
-  $("#countdown-text").textContent = (lang === "pt" ? PT : EN).sale_back.replace("{p}", formatUsd(fullPrice));
+  $("#countdown-text").textContent = (lang === "pt" ? PT : EN).sale_back.replace("{p}", formatPrice(fullPrice));
   const t = Math.floor((endsAt - Date.now()) / 1000), pad = n => String(Math.floor(n)).padStart(2, "0");
   $("#promo-time").textContent = (t >= 86400 ? Math.floor(t / 86400) + "d " : "") + [t / 3600 % 24, t / 60 % 60, t % 60].map(pad).join(":");
   [t / 86400, t / 3600 % 24, t / 60 % 60, t % 60].forEach((n, i) => $(`[data-part="${i}"]`).textContent = pad(n));
@@ -660,8 +660,8 @@ function translate(l) {
   $$("[data-t]").forEach(e => e.textContent = D[e.dataset.t]);
   $$("[data-ta]").forEach(e => e.setAttribute("aria-label", D[e.dataset.ta]));
   $$("[data-tt]").forEach(e => e.alt = D[e.dataset.tt]);
-  $$("[data-price]").forEach(e => e.textContent = formatUsd(price));
-  $("[data-t=c_note]").textContent = D.c_note.replace("{r}", Math.round(price * BRL_PER_USD));
+  $$("[data-price]").forEach(e => e.textContent = formatPrice(price));
+  $("[data-t=c_note]").textContent = D.c_note.replace("{usd}", decimalComma(price));
   $$("[data-notice]").forEach(e => { if (e.textContent) ITCH ? e.textContent = "" : showNotice(e); });
   tick();
   const b = $("#lang-toggle");
