@@ -238,6 +238,17 @@ dialog img { border-radius: 10px; aspect-ratio: 16 / 9; max-height: 80vh; object
 .fixa a { display: grid; place-items: center; min-height: 48px; padding: 0 24px; border-radius: 10px; background: var(--ouro); color: var(--tinta); font: 700 1.25rem/1 var(--titulo); text-decoration: none; }
 .fixa:not(.on) { translate: 0 100%; visibility: hidden; }
 
+.olho { font-size: 1.125rem; font-weight: 600; color: var(--ouro-claro); margin-bottom: 12px; }
+.sub { margin-top: 16px; font-size: 1.125rem; }
+.manda { display: none; margin-top: 12px; padding: 12px 0; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.etapas { background: var(--creme); color: var(--tinta); padding: 0 var(--lado) var(--vao); }
+.etapas h3 { font-size: clamp(1.75rem, 3vw, 2.5rem); padding-top: 36px; border-top: 1px solid rgb(16 41 46 / .22); }
+.etapas ol { list-style: none; padding: 0; margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(24px, 4vw, 64px); counter-reset: e; }
+.etapas li { counter-increment: e; }
+.etapas li::before { content: counter(e); display: block; font: 700 2.75rem/1 var(--titulo); }
+.etapas b { display: block; margin-top: 10px; font: 700 1.5rem/1.15 var(--titulo); }
+.etapas p { margin-top: 6px; }
+
 /* compra */
 .compra { padding: var(--vao) var(--lado); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 48px clamp(32px, 6vw, 96px); align-items: start; }
 .compra .botoes { margin-top: 32px; }
@@ -254,12 +265,12 @@ footer { padding: 36px var(--lado) 44px; display: flex; flex-wrap: wrap; gap: 8p
   .promo .motor { top: 112px; }
   .faixa { gap: 10px; }
   .faixa .so-largo { display: none; }
-  .tela { order: -1; margin: 0; }
+  .tela { margin: 0; }
   .tocar { top: 42%; min-height: 56px; padding: 0 22px 0 16px; font-size: 1.25rem; }
   .chamada, .oficina { grid-template-columns: minmax(0, 1fr); }
   .nome { flex-direction: column; align-items: start; gap: 16px; }
   .capa .alpha { margin: 0; }
-  .capa h1 > span { display: block; }
+  .capa h1 { font-size: clamp(3.25rem, 15vw, 5rem); }
   .chamada { margin: 0; }
   .conserto { padding-bottom: 0; }
   .oficina { gap: 0; margin: 28px calc(var(--lado) * -1) 0; }
@@ -276,12 +287,14 @@ footer { padding: 36px var(--lado) 44px; display: flex; flex-wrap: wrap; gap: 8p
   .mundo { min-height: 8em; }
   .bt { flex: 1 1 100%; }
   .duvidas { grid-template-columns: minmax(0, 1fr); }
+  .etapas ol { grid-template-columns: minmax(0, 1fr); }
+  .manda { display: inline-block; }
   .meio .bt { flex: 1 1 100%; }
   .fixa { display: flex; }
   footer { padding-bottom: 104px; }
 }
 @media (max-width: 600px) and (orientation: portrait) {
-  .tela { aspect-ratio: 9 / 16; width: min(100%, calc(58svh * 9 / 16)); align-self: center; }
+  .tela { aspect-ratio: 9 / 16; width: min(100%, calc(50svh * 9 / 16)); align-self: center; }
   .tocar { white-space: nowrap; top: 50%; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -315,8 +328,8 @@ footer { padding: 36px var(--lado) 44px; display: flex; flex-wrap: wrap; gap: 8p
     <img src="img/farol-1600.webp" width="1600" height="900" fetchpriority="high" alt="O Farol, uma torre branca numa ilha que flutua no espaço, com a nave Alvorada pousada ao lado" data-tt="a_farol">
   </picture>
   <div class="nome">
-    <h1><span class="sobe"><span>Trust in</span></span> <span class="sobe"><span>the Rust</span></span></h1>
-    <p class="alpha entra" data-t="alpha">Alpha: ainda em desenvolvimento</p>
+    <div><p class="olho entra" data-t="olho">Aventura espacial em alpha, para PC</p>
+    <h1><span class="sobe"><span>Trust in</span></span> <span class="sobe"><span>the Rust</span></span></h1></div>
   </div>
   <div class="tela entra">
     <video id="trailer" controls playsinline preload="none" width="1600" height="900" poster="video/trailer.jpg" aria-label="Trailer do jogo" data-ta="a_trailer"><source src="video/trailer.mp4" type="video/mp4"></video>
@@ -327,15 +340,15 @@ footer { padding: 36px var(--lado) 44px; display: flex; flex-wrap: wrap; gap: 8p
     <button type="button" class="tocar" id="tocar"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg><span data-t="ver">Ver o trailer</span></button>
   </div>
   <div class="chamada">
-      <p class="lema vem" data-t="lema">Explore planetas livremente.
-Conserte a nave.
-Ache seu filho.</p>
+      <p class="lema vem" data-t="lema">Seu filho sumiu. Sua nave mal voa. Vá mesmo assim.</p>
       <div>
-      <div class="botoes vem">
-        <a class="bt bt-itch" data-itch href="#comprar"><b data-t="b_itch">Comprar no itch.io</b><span data-preco>US$ 4,95</span></a>
+      <p class="sub vem" data-t="sub">Pouse em quatro planetas com uma nave velha que você mesmo conserta, peça por peça, seguindo as cartas do seu filho.</p>
+      <div class="botoes vem" style="margin-top:24px">
+        <a class="bt bt-itch" data-itch href="#comprar"><b data-t="b_itch">Comprar e jogar</b><span><span data-preco>US$ 4,95</span> <span data-t="no_itch">no itch.io</span></span></a>
         <span class="bt bt-steam"><b>Steam</b><span data-t="b_steam">Em breve</span></span>
       </div>
       <p class="so-pc vem" data-t="pc">Só para PC com Windows 64 bits. Não roda em celular, tablet ou navegador.</p>
+      <button type="button" class="manda" id="manda" data-t="manda">Está no celular? Mande o link para o seu PC</button>
       <p class="aviso" role="status" data-aviso></p>
       </div>
   </div>
@@ -350,7 +363,7 @@ Ache seu filho.</p>
   </div>
   <div>
     <h2 class="vem" data-t="m_t">Explore quatro planetas livremente</h2>
-    <p class="livre vem" data-t="m_1">Pouse onde quiser e escolha o caminho. Vá a pé, de moto ou montado numa criatura, suba montanhas, mergulhe e entre nas ruínas que encontrar.</p>
+    <p class="livre vem" data-t="m_1">Viu uma ruína do alto? Pouse do lado dela. Dali você segue a pé, de moto ou montado numa criatura.</p>
   </div>
   <div>
     <div class="abas" role="tablist" aria-label="Mundos" data-ta="m_abas">
@@ -363,7 +376,7 @@ Ache seu filho.</p>
     <p class="mundo" role="tabpanel" id="p-verdel" aria-labelledby="t-verdel" data-t="m_verdel">Campos altos, ruínas e javalis que investem sem aviso. Quando a tempestade elétrica chega, corra para um abrigo ou colha os cristais em dobro.</p>
     <p class="mundo" role="tabpanel" id="p-cinzal" aria-labelledby="t-cinzal" data-t="m_cinzal" hidden>Terra quente e chuva de cinzas. As Couraças são blindadas de frente, então aprenda a dar a volta. Gelo é o que mais dói nelas.</p>
     <p class="mundo" role="tabpanel" id="p-nivea" aria-labelledby="t-nivea" data-t="m_nivea" hidden>Neve até onde a vista alcança e lobos que caçam em matilha. Leve uma bateria térmica, porque a nevasca não espera.</p>
-    <p class="mundo" role="tabpanel" id="p-aurea" aria-labelledby="t-aurea" data-t="m_aurea" hidden>Porto Lume é cidade de verdade, com mercado, oficina e gente para conversar. Venda a carga, encha o tanque e ouça as fofocas.</p>
+    <p class="mundo" role="tabpanel" id="p-aurea" aria-labelledby="t-aurea" data-t="m_aurea" hidden>Em Porto Lume tem mercado, oficina e gente para conversar. Venda a carga, encha o tanque e ouça as fofocas.</p>
   </div>
 </section>
 
@@ -386,8 +399,8 @@ Ache seu filho.</p>
 
 <section class="nave" id="bordo">
   <div class="cab">
-    <h2 class="vem" data-t="v_t">Dentro da Alvorada, tudo funciona de verdade</h2>
-    <p class="vem" data-t="v_1">Você anda pelo corredor, senta no assento e pilota olhando os mostradores. Se uma peça quebra no meio do voo, alguém precisa levantar e consertar.</p>
+    <h2 class="vem" data-t="v_t">Você pilota de dentro da nave, olhando os mostradores</h2>
+    <p class="vem" data-t="v_1">A Alvorada tem corredor, cabine e motor, e você anda por ela durante a viagem. Se uma peça quebra no meio do voo, alguém precisa levantar e consertar.</p>
   </div>
   <div class="par">
     <div class="corta"><img src="img/cabine-1600.webp" srcset="img/cabine-800.webp 800w, img/cabine-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 55vw" width="1600" height="900" loading="lazy" alt="Cabine da Alvorada com painel de madeira, mostradores redondos e lampiões pendurados" data-tt="a_cabine"></div>
@@ -440,7 +453,7 @@ Ache seu filho.</p>
 <section class="compra claro" id="comprar">
   <div>
     <h2 class="vem" data-t="c_t">Pegue a chave inglesa. Seu filho está lá fora.</h2>
-    <p data-t="c_1">Você paga uma vez e joga. Sem moeda paga, sem anúncio e sem espera artificial.</p>
+    <p data-t="c_1">Você paga uma vez. Não tem compra dentro do jogo nem anúncio.</p>
     <p class="antes" id="antes" hidden><s data-cheio></s></p>
     <p class="valor" data-preco>US$ 4,95</p>
     <ul class="vem-junto">
@@ -454,7 +467,7 @@ Ache seu filho.</p>
       <div role="timer"><span><b data-r="0"></b><i data-t="t_d">dias</i></span><span><b data-r="1"></b><i data-t="t_h">horas</i></span><span><b data-r="2"></b><i data-t="t_m">min</i></span><span><b data-r="3"></b><i data-t="t_s">seg</i></span></div>
     </div>
     <div class="botoes">
-      <a class="bt bt-itch" data-itch href="#comprar"><b data-t="b_itch">Comprar no itch.io</b><span data-preco>US$ 4,95</span></a>
+      <a class="bt bt-itch" data-itch href="#comprar"><b data-t="b_itch">Comprar e jogar</b><span><span data-preco>US$ 4,95</span> <span data-t="no_itch">no itch.io</span></span></a>
       <span class="bt bt-steam"><b>Steam</b><span data-t="b_steam">Em breve</span></span>
     </div>
     <p class="preco-nota" data-t="c_nota">O itch.io cobra em dólar. No Brasil dá cerca de R$ {r}, conforme o câmbio do dia.</p>
@@ -471,6 +484,15 @@ Ache seu filho.</p>
     <dt data-t="d5">Câmera</dt><dd data-t="d5v">Primeira ou terceira pessoa</dd>
     <dt data-t="d6">Testado em</dt><dd>NVIDIA GeForce GTX 1080</dd>
   </dl>
+</section>
+
+<section class="etapas">
+  <h3 class="vem" data-t="e_t">Da compra à decolagem</h3>
+  <ol>
+    <li class="vem"><b data-t="e1t">Pague no itch.io</b><p data-t="e1">Cartão ou PayPal. A confirmação chega no seu e-mail.</p></li>
+    <li class="vem"><b data-t="e2t">Baixe e extraia</b><p data-t="e2">São cerca de 750 MB. Extraia o .zip numa pasta do seu PC.</p></li>
+    <li class="vem"><b data-t="e3t">Abra e jogue</b><p data-t="e3">Abra TrustInTheRust.exe. Se o Windows avisar que não conhece o jogo, clique em "Mais informações" e em "Executar assim mesmo".</p></li>
+  </ol>
 </section>
 
 <section class="duvidas">
@@ -520,24 +542,27 @@ const DOLAR = 5.68;                     // câmbio usado no "cerca de R$"
 const EN = {
   titulo: "Trust in the Rust | Explore planets freely. Fix the ship. Find your son.",
   pular: "Skip to content", nav: "Sections", n1: "Worlds", n2: "Repairs", n3: "Screenshots", n4: "Buy",
-  lema: "Explore planets freely.\nFix the ship.\nFind your son.",
-  b_itch: "Buy on itch.io", b_steam: "Coming soon",
+  lema: "Your son is missing. Your ship barely flies. Go anyway.",
+  olho: "Space adventure in alpha, for PC", sub: "Land on four planets in an old ship you repair yourself, part by part, following the letters your son left.",
+  manda: "On your phone? Send the link to your PC", manda_ok: "Link copied. Paste it wherever you open messages on your PC.",
+  e_t: "From checkout to takeoff", e1t: "Pay on itch.io", e1: "Card or PayPal. The confirmation goes to your email.", e2t: "Download and extract", e2: "It is about 750 MB. Extract the .zip to a folder on your PC.", e3t: "Open it and play", e3: "Run TrustInTheRust.exe. If Windows says it does not know the game, click \"More info\", then \"Run anyway\".",
+  b_itch: "Buy and play", no_itch: "on itch.io", b_steam: "Coming soon",
   h_t: "Icaro left, and he left letters along the way",
   h_1: "You are Orion. The Lighthouse, the light that makes travel between systems possible, has gone dark. Your son went after whoever put it out.",
   h_2: "To follow him you have a ship parked in a barn, two stubborn companions and a list of missing parts. The rest is somewhere in the scrap.",
-  m_t: "Explore four planets freely", m_1: "Land where you want and pick your own path. Go on foot, by hover bike or riding a creature, climb mountains, dive and enter the ruins you come across.", m_abas: "Worlds",
+  m_t: "Explore four planets freely", m_1: "Spotted a ruin from the air? Land next to it. From there you go on foot, by hover bike or riding a creature.", m_abas: "Worlds",
   m_verdel: "Tall grass, ruins and boars that charge without warning. When the lightning storm rolls in, run for shelter or harvest crystals for double.",
   m_cinzal: "Hot ground and falling ash. The beetles here are armored in front, so learn to get around them. Ice hurts them most.",
   m_nivea: "Snow as far as you can see and wolves that hunt in packs. Bring a thermal battery, because the blizzard will not wait.",
-  m_aurea: "Porto Lume is a proper city, with a market, a workshop and people to talk to. Sell your cargo, fill the tank and catch the gossip.",
-  v_t: "Aboard the Alvorada, everything really works",
-  v_1: "Walk the corridor, take the seat and fly by the dials. If a part breaks mid-flight, somebody has to get up and fix it.",
+  m_aurea: "Porto Lume has a market, a workshop and people to talk to. Sell your cargo, fill the tank and catch the gossip.",
+  v_t: "You fly from inside the ship, reading the dials",
+  v_1: "The Alvorada has a corridor, a cockpit and an engine, and you walk around it during the trip. If a part breaks mid-flight, somebody has to get up and fix it.",
   o2t: "Fight on the beat", o2: "Block at the right moment and the shot goes back to whoever fired it. Lightning, ember and ice change how each creature takes a hit.",
   o3t: "Bring people along", o3: "Suri and Bram look after the ship, argue about food and go down with you. You choose who takes each post.",
   g_t: "Captured straight from the game", g_dlg: "Enlarged screenshot", g_ant: "Previous", g_prox: "Next", g_fecha: "Close",
   dc: "Community on Discord", dc_breve: "The Discord opens soon.",
   pc: "PC only, Windows 64-bit. It does not run on phones, tablets or in the browser.",
-  alpha: "Alpha: still in development", a_trailer: "Game trailer", d7: "Status", d7v: "Alpha, still in development",
+  a_trailer: "Game trailer", d7: "Status", d7v: "Alpha, still in development",
   g_h: "Other planets on the horizon", g_b: "Bosses", g_m: "Along the way",
   a_hverdel: "Orion in a field on Verdel, with Cinzal huge in the sky between storm clouds", a_hnivea: "Orion in the snow of Nívea, with another planet behind the clouds", a_haurea: "Verdel showing behind a golden mountain on Áurea",
   a_m1: "The Alvorada's engine open in the floor, with spark plugs, a fan, batteries and dials", a_conserto: "Wrench on a dead spark plug in the engine", a_abastecer: "Red jerrycan filling the engine's tank",
@@ -547,7 +572,7 @@ const EN = {
   r1t: "Open the hatch", r1: "Lift the hatch and read the dials. They tell you what is wrong before the engine dies.",
   r2t: "Swap the burnt spark plug", r2: "Loosen it with the wrench, fit the new one and tighten it. Leave it loose and it will fail again mid-flight.",
   r3t: "Fill the tank and start it up", r3: "Pour in the fuel, pull the lever and listen for the engine to catch. Then you are ready to take off.",
-  c_t: "Grab the wrench. Your son is out there.", c_1: "Pay once and play. No paid currency, no ads, no artificial waiting.",
+  c_t: "Grab the wrench. Your son is out there.", c_1: "You pay once. There are no in-game purchases or ads.",
   x_1: "The Alvorada is sitting in the barn, waiting for someone who can handle a wrench.", x_2: "I want to fix that ship",
   i1: "Four planets to explore on foot, by hover bike or riding a creature", i2: "A whole ship to fly and repair part by part", i3: "Giant bosses on land and in space", i4: "Plays offline, in English or Portuguese",
   fx_1: "On sale", fx_2: "Ends in",
@@ -581,7 +606,7 @@ function pinta() {
 addEventListener("resize", pinta); document.fonts?.ready.then(pinta);
 
 // idioma: guarda o português que já está na página
-const PT = { titulo: document.title, dc_breve: "O Discord abre em breve.", aviso: "A venda ainda não abriu. ", aviso_l: "Entre no Discord e saiba primeiro", sobe: "Em promoção. Volta para {p} em" };
+const PT = { titulo: document.title, dc_breve: "O Discord abre em breve.", aviso: "A venda ainda não abriu. ", aviso_l: "Entre no Discord e saiba primeiro", sobe: "Em promoção. Volta para {p} em", manda_ok: "Link copiado. Cole onde você abre mensagens no PC." };
 $$("[data-t]").forEach(e => PT[e.dataset.t] = e.textContent);
 $$("[data-ta]").forEach(e => PT[e.dataset.ta] = e.getAttribute("aria-label"));
 $$("[data-tt]").forEach(e => PT[e.dataset.tt] = e.alt);
@@ -631,7 +656,7 @@ function traduz(l) {
   $$("[data-tt]").forEach(e => e.alt = D[e.dataset.tt]);
   $$("[data-preco]").forEach(e => e.textContent = dolar(preco));
   $("[data-t=c_nota]").textContent = D.c_nota.replace("{r}", Math.round(preco * DOLAR));
-  $$("[data-aviso]").forEach(e => { if (e.textContent) avisa(e); });
+  $$("[data-aviso]").forEach(e => { if (e.textContent) ITCH ? e.textContent = "" : avisa(e); });
   conta();
   const b = $("#lingua");
   b.textContent = l === "pt" ? "EN" : "PT";
@@ -665,10 +690,20 @@ if (ITCH) fetch(ITCH + "/data.json").then(r => r.json()).then(d => {
   traduz(lingua);
 }).catch(() => {});
 
+// quem abriu no celular manda o link para jogar no PC
+$("#manda").onclick = async () => {
+  const url = location.origin + location.pathname;
+  try {
+    if (navigator.share) return await navigator.share({ title: "Trust in the Rust", url });
+    await navigator.clipboard.writeText(url);
+    $(".capa [data-aviso]").textContent = (lingua === "pt" ? PT : EN).manda_ok;
+  } catch { }
+};
+
 // barra de compra do celular: some quando já há um botão de compra na tela
 const naTela = new Set();
 const barra = new IntersectionObserver(L => { L.forEach(e => naTela[e.isIntersecting ? "add" : "delete"](e.target)); $("#fixa").classList.toggle("on", !naTela.size); });
-[$(".capa"), $("#comprar"), $(".meio")].forEach(e => barra.observe(e));
+[$(".capa .botoes"), $("#comprar"), $(".meio")].forEach(e => barra.observe(e));
 
 // comunidade
 if (DISCORD) Object.assign($("#discord"), { href: DISCORD, target: "_blank", rel: "noopener" });
