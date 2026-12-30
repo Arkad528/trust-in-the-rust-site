@@ -1,3 +1,3 @@
 # Trust in the Rust
 
-Site do jogo Trust in the Rust, da Aero Studios.
+Website of the game Trust in the Rust, by Aero Studios.

@@ -1,7 +1,7 @@
 # Como ligar o relógio
 
 A faixa e o preço antigo riscado já aparecem no site. O relógio está pronto, mas desligado.
-Para ver como fica, abra http://localhost:5190/previa.html (precisa do Claude aberto).
+Para ver como fica, abra http://localhost:5190/preview.html (precisa do Claude aberto).
 
 Há dois jeitos de ligar. Use um de cada vez.
 
@@ -27,14 +27,14 @@ A hora conta da primeira visita de cada pessoa. Recarregar a página não reinic
 5. Confira se o preço do jogo é o preço normal, sem desconto. É ele que aparece riscado e volta quando a hora acaba.
 
 **No site**
-1. Abra `index.html` e procure por `const CUPOM`.
+1. Abra `index.html` e procure por `const COUPON`.
 2. Troque a linha por esta, com o seu link e o preço com desconto que o itch.io mostra (use ponto, não vírgula):
 
-   `const CUPOM = "https://aerostudios.itch.io/primeira-hora", COM_CUPOM = 4.93;`
+   `const COUPON = "https://aerostudios.itch.io/primeira-hora", COUPON_PRICE = 4.93;`
 
 3. Salve e envie para o Git. Em alguns minutos aparece no site.
 
-**Para desligar:** volte para `const CUPOM = "", COM_CUPOM = 4.95;`, envie para o Git e depois apague a promoção no itch.io.
+**Para desligar:** volte para `const COUPON = "", COUPON_PRICE = 4.95;`, envie para o Git e depois apague a promoção no itch.io.
 
 ## Testar de novo no seu navegador
 
@@ -43,11 +43,11 @@ A sua hora fica guardada no navegador. Para recomeçar, abra o site numa aba an�
 ## Não apareceu?
 
 - O jogo precisa estar **Public** no itch.io.
-- No jeito 2, o preço normal precisa ser maior que `COM_CUPOM`.
+- No jeito 2, o preço normal precisa ser maior que `COUPON_PRICE`.
 - Se a sua 1 hora já passou, o relógio não volta. Teste numa aba anônima.
 - Se há uma promoção sem cupom ativa, ela vale no lugar da 1 hora por pessoa.
 
 ## Preço riscado
 
-Sem o relógio, o riscado é o preço antigo, na linha `const ANTIGO = 10;` do `index.html`. Use `0` para esconder.
+Sem o relógio, o riscado é o preço antigo, na linha `const OLD_PRICE = 10;` do `index.html`. Use `0` para esconder.
 Com o relógio ligado, o riscado passa a ser o preço normal que está no itch.io, porque é para ele que o preço volta.

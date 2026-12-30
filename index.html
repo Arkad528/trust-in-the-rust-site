@@ -7,7 +7,7 @@
 <meta name="description" content="Aventura espacial para Windows. Explore planetas inteiros livremente, conserte uma nave velha com as próprias mãos e siga as cartas do seu filho.">
 <meta property="og:title" content="Trust in the Rust">
 <meta property="og:description" content="Explore planetas livremente. Conserte a nave. Ache seu filho.">
-<meta property="og:image" content="img/capa.jpg">
+<meta property="og:image" content="img/cover.jpg">
 <meta property="og:type" content="website">
 <meta name="author" content="Aero Studios">
 <meta name="theme-color" content="#070b1f">
@@ -16,286 +16,286 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
 :root {
-  --noite: #070b1f;
-  --painel: #0b3239;
-  --painel-fundo: #082428;
-  --creme: #f5edda;
-  --tinta: #10292e;
-  --ouro: #ffc83d;
-  --ouro-claro: #ffd970;
-  --mar: #8fd6cf;
-  --titulo: "Barlow Condensed", "Bahnschrift", "Arial Narrow", sans-serif;
-  --texto: "Barlow", "Segoe UI", system-ui, sans-serif;
-  --lado: clamp(20px, 5vw, 80px);
-  --vao: clamp(72px, 10vw, 136px);
+  --night: #070b1f;
+  --panel: #0b3239;
+  --panel-deep: #082428;
+  --cream: #f5edda;
+  --ink: #10292e;
+  --gold: #ffc83d;
+  --gold-light: #ffd970;
+  --sea: #8fd6cf;
+  --heading-font: "Barlow Condensed", "Bahnschrift", "Arial Narrow", sans-serif;
+  --body-font: "Barlow", "Segoe UI", system-ui, sans-serif;
+  --gutter: clamp(20px, 5vw, 80px);
+  --section-gap: clamp(72px, 10vw, 136px);
 }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 76px; }
-body { font: 400 1.0625rem/1.6 var(--texto); color: var(--creme); background: var(--noite); -webkit-font-smoothing: antialiased; }
+body { font: 400 1.0625rem/1.6 var(--body-font); color: var(--cream); background: var(--night); -webkit-font-smoothing: antialiased; }
 img { display: block; width: 100%; height: auto; }
 a { color: inherit; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-h1, h2, h3 { font-family: var(--titulo); font-weight: 700; line-height: 1; text-wrap: balance; }
+h1, h2, h3 { font-family: var(--heading-font); font-weight: 700; line-height: 1; text-wrap: balance; }
 h2 { font-size: clamp(2.4rem, 5.4vw, 4.25rem); }
 h3 { font-size: 1.625rem; line-height: 1.1; }
 p { text-wrap: pretty; max-width: 62ch; }
-:focus-visible { outline: 3px solid var(--ouro); outline-offset: 3px; border-radius: 6px; }
-.claro :focus-visible { outline-color: var(--tinta); }
-.pular { position: absolute; left: -999px; top: 8px; z-index: 30; background: var(--ouro); color: var(--tinta); padding: 12px 18px; border-radius: 8px; }
-.pular:focus { left: 8px; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+.light :focus-visible { outline-color: var(--ink); }
+.skip { position: absolute; left: -999px; top: 8px; z-index: 30; background: var(--gold); color: var(--ink); padding: 12px 18px; border-radius: 8px; }
+.skip:focus { left: 8px; }
 
-/* topo */
-.topo { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; align-items: center; gap: 8px; padding: 10px var(--lado); transition: background-color .25s; }
-.topo.cheio { background: rgb(7 11 31 / .94); }
-.marca { font: 700 1.5rem/1 var(--titulo); text-decoration: none; margin-right: auto; padding: 10px 0; }
-.topo nav { display: flex; }
-.topo nav a { text-decoration: none; padding: 10px 14px; font-weight: 500; }
-.topo nav a { position: relative; transition: color .2s; }
-.topo nav a:hover { color: var(--ouro); }
-.topo nav a::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 5px; height: 2px; background: var(--ouro); scale: 0 1; transform-origin: left; transition: scale .4s cubic-bezier(.16, 1, .3, 1); }
-.topo nav a[aria-current]::after { scale: 1 1; }
+/* header */
+.site-header { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; align-items: center; gap: 8px; padding: 10px var(--gutter); transition: background-color .25s; }
+.site-header.solid { background: rgb(7 11 31 / .94); }
+.brand { font: 700 1.5rem/1 var(--heading-font); text-decoration: none; margin-right: auto; padding: 10px 0; }
+.site-header nav { display: flex; }
+.site-header nav a { text-decoration: none; padding: 10px 14px; font-weight: 500; }
+.site-header nav a { position: relative; transition: color .2s; }
+.site-header nav a:hover { color: var(--gold); }
+.site-header nav a::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 5px; height: 2px; background: var(--gold); scale: 0 1; transform-origin: left; transition: scale .4s cubic-bezier(.16, 1, .3, 1); }
+.site-header nav a[aria-current]::after { scale: 1 1; }
 .discord { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 8px; transition: color .2s, scale .25s cubic-bezier(.2, .8, .2, 1); }
-.discord:hover { color: var(--ouro); scale: 1.08; }
-.dc-aviso { position: absolute; right: var(--lado); top: 100%; padding: 10px 16px; border-radius: 10px; background: var(--creme); color: var(--tinta); font-weight: 600; }
-.dc-aviso:empty { display: none; }
-.lingua { min-width: 44px; min-height: 44px; font-weight: 600; border-radius: 8px; }
-.lingua:hover { color: var(--ouro); }
+.discord:hover { color: var(--gold); scale: 1.08; }
+.dc-notice { position: absolute; right: var(--gutter); top: 100%; padding: 10px 16px; border-radius: 10px; background: var(--cream); color: var(--ink); font-weight: 600; }
+.dc-notice:empty { display: none; }
+.lang-toggle { min-width: 44px; min-height: 44px; font-weight: 600; border-radius: 8px; }
+.lang-toggle:hover { color: var(--gold); }
 
-/* faixa da promoção */
-.faixa { position: fixed; inset: 0 0 auto; z-index: 21; height: 48px; display: flex; align-items: center; justify-content: center; gap: 16px; padding: 0 var(--lado); color: #fff; font-weight: 600; text-decoration: none; white-space: nowrap; background: #b83c0f; }
-.faixa[hidden] { display: none; }
-.faixa b { font: 700 1.625rem/1 var(--titulo); font-variant-numeric: tabular-nums; }
-.promo .topo { top: 48px; }
-.promo .capa { padding-top: 164px; }
-.antes { font: 600 clamp(1.75rem, 3vw, 2.5rem)/1 var(--titulo); margin-top: 28px; opacity: .72; }
-.antes[hidden] { display: none; }
-.antes:not([hidden]) + .valor { margin-top: 6px; }
+/* promo bar */
+.promo-bar { position: fixed; inset: 0 0 auto; z-index: 21; height: 48px; display: flex; align-items: center; justify-content: center; gap: 16px; padding: 0 var(--gutter); color: #fff; font-weight: 600; text-decoration: none; white-space: nowrap; background: #b83c0f; }
+.promo-bar[hidden] { display: none; }
+.promo-bar b { font: 700 1.625rem/1 var(--heading-font); font-variant-numeric: tabular-nums; }
+.promo .site-header { top: 48px; }
+.promo .hero { padding-top: 164px; }
+.old-price { font: 600 clamp(1.75rem, 3vw, 2.5rem)/1 var(--heading-font); margin-top: 28px; opacity: .72; }
+.old-price[hidden] { display: none; }
+.old-price:not([hidden]) + .current-price { margin-top: 6px; }
 
-/* botoes */
-.botoes { display: flex; flex-wrap: wrap; gap: 12px; }
-.bt-itch:active { scale: .98; }
-.bt { display: inline-flex; flex-direction: column; justify-content: center; min-height: 64px; padding: 10px 26px; border-radius: 12px; text-align: left; text-decoration: none; line-height: 1.25; }
-.bt b { font: 700 1.375rem/1.1 var(--titulo); }
-.bt span { font-size: .9375rem; font-weight: 500; }
-.bt-itch { background: var(--ouro); color: var(--tinta); transition: background-color .15s, scale .15s; }
-.bt-itch:hover { background: var(--ouro-claro); }
-.bt-itch:active { background: #eab22a; }
-.capa .bt-steam { background: rgb(7 11 31 / .6); }
-.bt-steam { border: 2px solid currentColor; cursor: default; }
-.preco-nota { font-size: .9375rem; margin-top: 14px; }
-.so-pc { font-size: .9375rem; font-weight: 600; margin-top: 14px; }
-.aviso { min-height: 1.6em; font-size: .9375rem; font-weight: 600; margin-top: 4px; }
+/* buttons */
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn-itch:active { scale: .98; }
+.btn { display: inline-flex; flex-direction: column; justify-content: center; min-height: 64px; padding: 10px 26px; border-radius: 12px; text-align: left; text-decoration: none; line-height: 1.25; }
+.btn b { font: 700 1.375rem/1.1 var(--heading-font); }
+.btn span { font-size: .9375rem; font-weight: 500; }
+.btn-itch { background: var(--gold); color: var(--ink); transition: background-color .15s, scale .15s; }
+.btn-itch:hover { background: var(--gold-light); }
+.btn-itch:active { background: #eab22a; }
+.hero .btn-steam { background: rgb(7 11 31 / .6); }
+.btn-steam { border: 2px solid currentColor; cursor: default; }
+.price-note { font-size: .9375rem; margin-top: 14px; }
+.pc-only { font-size: .9375rem; font-weight: 600; margin-top: 14px; }
+.notice { min-height: 1.6em; font-size: .9375rem; font-weight: 600; margin-top: 4px; }
 
-/* capa */
-.capa { position: relative; padding: 116px var(--lado) clamp(40px, 6vw, 88px); overflow: clip; }
-.capa picture { position: absolute; inset: 0 0 auto; height: 100svh; }
-.capa picture img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 40%; }
-.capa::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(7 11 31 / .84) 0, rgb(7 11 31 / .8) 44svh, var(--noite) 98svh); }
-.nome, .chamada, .tela { position: relative; z-index: 1; }
-.nome { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 32px; }
-.chamada { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px clamp(32px, 5vw, 80px); align-items: center; margin-top: clamp(32px, 4vw, 56px); }
-.capa h1 { font-size: clamp(4rem, 8.6vw, 9rem); line-height: .84; letter-spacing: -.015em; }
-.capa h1 > span { display: inline-block; }
-.capa .alpha { display: inline-block; margin-bottom: .5em; padding: 6px 14px; border-radius: 8px; background: var(--ouro); color: var(--tinta); font-weight: 600; }
-.capa .lema { font: 600 clamp(1.75rem, 3.2vw, 2.875rem)/1.1 var(--titulo); white-space: pre-line; }
-.tela { margin-top: clamp(28px, 3.4vw, 48px); border-radius: 18px; overflow: hidden; background: var(--noite); aspect-ratio: 16 / 9; }
-.tela video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.tocar { position: absolute; left: 50%; top: 36%; translate: -50% -50%; display: flex; align-items: center; gap: 12px; min-height: 72px; padding: 0 32px 0 24px; border-radius: 14px; background: var(--ouro); color: var(--tinta); font: 700 1.5rem/1 var(--titulo); transition: background-color .2s, scale .25s cubic-bezier(.2, .8, .2, 1); }
-.tocar:hover { background: var(--ouro-claro); scale: 1.05; }
-.tocar:active { scale: .97; }
-.tocar[hidden] { display: none; }
+/* hero */
+.hero { position: relative; padding: 116px var(--gutter) clamp(40px, 6vw, 88px); overflow: clip; }
+.hero picture { position: absolute; inset: 0 0 auto; height: 100svh; }
+.hero picture img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 40%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(7 11 31 / .84) 0, rgb(7 11 31 / .8) 44svh, var(--night) 98svh); }
+.title-row, .pitch, .screen { position: relative; z-index: 1; }
+.title-row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 32px; }
+.pitch { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px clamp(32px, 5vw, 80px); align-items: center; margin-top: clamp(32px, 4vw, 56px); }
+.hero h1 { font-size: clamp(4rem, 8.6vw, 9rem); line-height: .84; letter-spacing: -.015em; }
+.hero h1 > span { display: inline-block; }
+.hero .alpha { display: inline-block; margin-bottom: .5em; padding: 6px 14px; border-radius: 8px; background: var(--gold); color: var(--ink); font-weight: 600; }
+.hero .tagline { font: 600 clamp(1.75rem, 3.2vw, 2.875rem)/1.1 var(--heading-font); white-space: pre-line; }
+.screen { margin-top: clamp(28px, 3.4vw, 48px); border-radius: 18px; overflow: hidden; background: var(--night); aspect-ratio: 16 / 9; }
+.screen video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.play { position: absolute; left: 50%; top: 36%; translate: -50% -50%; display: flex; align-items: center; gap: 12px; min-height: 72px; padding: 0 32px 0 24px; border-radius: 14px; background: var(--gold); color: var(--ink); font: 700 1.5rem/1 var(--heading-font); transition: background-color .2s, scale .25s cubic-bezier(.2, .8, .2, 1); }
+.play:hover { background: var(--gold-light); scale: 1.05; }
+.play:active { scale: .97; }
+.play[hidden] { display: none; }
 
 @media (min-width: 861px) {
-  .capa { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(28px, 3.4vw, 48px) clamp(28px, 4vw, 64px); align-items: center; }
-  .nome { grid-column: 1 / -1; }
-  .tela, .chamada { margin-top: 0; }
-  .chamada { grid-template-columns: minmax(0, 1fr); }
-  .tocar { top: 50%; }
+  .hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(28px, 3.4vw, 48px) clamp(28px, 4vw, 64px); align-items: center; }
+  .title-row { grid-column: 1 / -1; }
+  .screen, .pitch { margin-top: 0; }
+  .pitch { grid-template-columns: minmax(0, 1fr); }
+  .play { top: 50%; }
 }
 
-/* movimento */
-@keyframes sobe { from { translate: 0 105%; } }
-@keyframes entra { from { opacity: 0; translate: 0 26px; } }
-@keyframes afasta { to { translate: 0 14%; scale: 1.08; } }
-@keyframes cresce { from { scale: .93; } }
-@keyframes respira { to { scale: 1.09; } }
-@keyframes abre { from { opacity: 0; scale: .96; } }
+/* motion */
+@keyframes rise { from { translate: 0 105%; } }
+@keyframes enter { from { opacity: 0; translate: 0 26px; } }
+@keyframes drift { to { translate: 0 14%; scale: 1.08; } }
+@keyframes grow { from { scale: .93; } }
+@keyframes breathe { to { scale: 1.09; } }
+@keyframes open-in { from { opacity: 0; scale: .96; } }
 @media (prefers-reduced-motion: no-preference) {
-  .sobe { overflow: clip; overflow-clip-margin: .06em; }
-  .sobe > span { display: block; animation: sobe .95s cubic-bezier(.16, 1, .3, 1) backwards; }
-  .sobe + .sobe > span { animation-delay: .09s; }
-  .capa .entra { animation: entra .8s cubic-bezier(.16, 1, .3, 1) .28s backwards; }
-  .capa .tela.entra { animation-delay: .5s; }
-  .js .vem { opacity: 0; translate: 0 34px; transition: opacity .8s cubic-bezier(.16, 1, .3, 1), translate .8s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i, 0) * 80ms); }
-  .js .corta { overflow: hidden; clip-path: inset(0 0 100% 0 round 16px); transition: clip-path 1.1s cubic-bezier(.65, 0, .15, 1); transition-delay: calc(var(--i, 0) * 90ms); }
-  .js .corta img { scale: 1.14; transition: scale 1.5s cubic-bezier(.16, 1, .3, 1), opacity .2s; transition-delay: calc(var(--i, 0) * 90ms), 0s; }
-  .js .vem.visto { opacity: 1; translate: 0; }
-  .js .corta.visto { clip-path: inset(0 0 0 0 round 16px); }
-  .js .corta.visto img { scale: 1; }
-  .js .grade button.visto:hover img { scale: 1.05; transition-delay: 0s; transition-duration: .7s, .2s; }
-  .mundos .fotos img.on { animation: respira 14s ease-out forwards; }
-  dialog[open], dialog[open] img.troca { animation: abre .35s cubic-bezier(.16, 1, .3, 1); }
-  .mundo:not([hidden]) { animation: entra .5s cubic-bezier(.16, 1, .3, 1); }
+  .rise { overflow: clip; overflow-clip-margin: .06em; }
+  .rise > span { display: block; animation: rise .95s cubic-bezier(.16, 1, .3, 1) backwards; }
+  .rise + .rise > span { animation-delay: .09s; }
+  .hero .enter { animation: enter .8s cubic-bezier(.16, 1, .3, 1) .28s backwards; }
+  .hero .screen.enter { animation-delay: .5s; }
+  .js .reveal { opacity: 0; translate: 0 34px; transition: opacity .8s cubic-bezier(.16, 1, .3, 1), translate .8s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i, 0) * 80ms); }
+  .js .reveal-clip { overflow: hidden; clip-path: inset(0 0 100% 0 round 16px); transition: clip-path 1.1s cubic-bezier(.65, 0, .15, 1); transition-delay: calc(var(--i, 0) * 90ms); }
+  .js .reveal-clip img { scale: 1.14; transition: scale 1.5s cubic-bezier(.16, 1, .3, 1), opacity .2s; transition-delay: calc(var(--i, 0) * 90ms), 0s; }
+  .js .reveal.seen { opacity: 1; translate: 0; }
+  .js .reveal-clip.seen { clip-path: inset(0 0 0 0 round 16px); }
+  .js .reveal-clip.seen img { scale: 1; }
+  .js .photo-grid button.seen:hover img { scale: 1.05; transition-delay: 0s; transition-duration: .7s, .2s; }
+  .worlds .photos img.on { animation: breathe 14s ease-out forwards; }
+  dialog[open], dialog[open] img.swap { animation: open-in .35s cubic-bezier(.16, 1, .3, 1); }
+  .world:not([hidden]) { animation: enter .5s cubic-bezier(.16, 1, .3, 1); }
   @supports (animation-timeline: scroll()) {
-    .capa picture img { animation: afasta linear both; animation-timeline: scroll(); animation-range: 0 100svh; }
-    .tela video { animation: none; }
+    .hero picture img { animation: drift linear both; animation-timeline: scroll(); animation-range: 0 100svh; }
+    .screen video { animation: none; }
   }
 }
 
-/* conserto */
-.conserto { background: var(--painel-fundo); padding: var(--vao) var(--lado) 0; }
-.conserto h2 { max-width: 15ch; }
-.conserto > p { margin-top: 18px; font-size: 1.1875rem; }
-.oficina { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(28px, 4vw, 72px); margin-top: 40px; }
-.motor { position: sticky; top: max(92px, calc(50svh - 17.7vw + 20px)); align-self: start; aspect-ratio: 16 / 10; border-radius: 18px; overflow: hidden; background: var(--noite); }
-.motor div { position: absolute; inset: 0; transform-origin: 53% 52%; transition: transform 1.2s cubic-bezier(.65, 0, .2, 1); }
-.motor[data-passo="1"] div { transform: scale(2); }
-.motor[data-passo="2"] div { transform: scale(1.22); }
-.motor img { position: absolute; inset: 0; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s; }
-.motor img.on { opacity: 1; }
-.passos { list-style: none; padding: 0; }
-.passos li { min-height: 72svh; display: flex; flex-direction: column; justify-content: center; transition: opacity .5s; }
-.js .passos li:not(.on) { opacity: .5; }
-.passos h3 { font-size: clamp(1.75rem, 2.8vw, 2.5rem); }
-.passos p { margin-top: 12px; font-size: 1.1875rem; }
+/* repair */
+.repair { background: var(--panel-deep); padding: var(--section-gap) var(--gutter) 0; }
+.repair h2 { max-width: 15ch; }
+.repair > p { margin-top: 18px; font-size: 1.1875rem; }
+.workshop { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(28px, 4vw, 72px); margin-top: 40px; }
+.engine { position: sticky; top: max(92px, calc(50svh - 17.7vw + 20px)); align-self: start; aspect-ratio: 16 / 10; border-radius: 18px; overflow: hidden; background: var(--night); }
+.engine div { position: absolute; inset: 0; transform-origin: 53% 52%; transition: transform 1.2s cubic-bezier(.65, 0, .2, 1); }
+.engine[data-step="1"] div { transform: scale(2); }
+.engine[data-step="2"] div { transform: scale(1.22); }
+.engine img { position: absolute; inset: 0; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s; }
+.engine img.on { opacity: 1; }
+.steps { list-style: none; padding: 0; }
+.steps li { min-height: 72svh; display: flex; flex-direction: column; justify-content: center; transition: opacity .5s; }
+.js .steps li:not(.on) { opacity: .5; }
+.steps h3 { font-size: clamp(1.75rem, 2.8vw, 2.5rem); }
+.steps p { margin-top: 12px; font-size: 1.1875rem; }
 
-/* historia */
-.claro { background: var(--creme); color: var(--tinta); }
-.historia { padding: var(--vao) var(--lado); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
-.historia p { margin-top: 20px; font-size: 1.1875rem; }
-.historia figure img { border-radius: 16px; }
+/* story */
+.light { background: var(--cream); color: var(--ink); }
+.story { padding: var(--section-gap) var(--gutter); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.story p { margin-top: 20px; font-size: 1.1875rem; }
+.story figure img { border-radius: 16px; }
 
-/* mundos */
-.mundos { position: relative; min-height: min(100svh, 940px); display: flex; flex-direction: column; justify-content: space-between; padding: clamp(92px, 9vw, 120px) var(--lado) 36px; isolation: isolate; overflow: hidden; }
-.mundos .fotos { position: absolute; inset: 0; z-index: -1; }
-.mundos .fotos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .9s; }
-.mundos .fotos img.on { opacity: 1; }
-.mundos .fotos::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(7 11 31 / .86) 0%, rgb(7 11 31 / .66) 38%, rgb(7 11 31 / .12) 58%, rgb(7 11 31 / .9) 82%); }
-.mundos h2 { max-width: 14ch; }
-.livre { margin-top: 18px; max-width: 46ch; font-size: 1.1875rem; }
-.abas { position: relative; display: flex; flex-wrap: wrap; gap: 4px 6px; margin-left: -16px; }
-.abas button { font: 700 clamp(1.5rem, 3vw, 2.25rem)/1 var(--titulo); padding: 12px 16px; border-radius: 10px; }
-.abas button:hover { color: var(--ouro-claro); }
-.abas button { position: relative; transition: color .3s; }
-.abas button[aria-selected="true"], .abas button[aria-selected="true"]:hover { color: var(--tinta); }
-.pilula { position: absolute; left: 0; top: 0; border-radius: 10px; background: var(--ouro); transition: translate .45s cubic-bezier(.16, 1, .3, 1), width .45s cubic-bezier(.16, 1, .3, 1); }
-.mundo { margin-top: 14px; min-height: 5.2em; font-size: 1.1875rem; }
-.mundo[hidden] { display: none; }
+/* worlds */
+.worlds { position: relative; min-height: min(100svh, 940px); display: flex; flex-direction: column; justify-content: space-between; padding: clamp(92px, 9vw, 120px) var(--gutter) 36px; isolation: isolate; overflow: hidden; }
+.worlds .photos { position: absolute; inset: 0; z-index: -1; }
+.worlds .photos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .9s; }
+.worlds .photos img.on { opacity: 1; }
+.worlds .photos::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(7 11 31 / .86) 0%, rgb(7 11 31 / .66) 38%, rgb(7 11 31 / .12) 58%, rgb(7 11 31 / .9) 82%); }
+.worlds h2 { max-width: 14ch; }
+.freedom { margin-top: 18px; max-width: 46ch; font-size: 1.1875rem; }
+.tabs { position: relative; display: flex; flex-wrap: wrap; gap: 4px 6px; margin-left: -16px; }
+.tabs button { font: 700 clamp(1.5rem, 3vw, 2.25rem)/1 var(--heading-font); padding: 12px 16px; border-radius: 10px; }
+.tabs button:hover { color: var(--gold-light); }
+.tabs button { position: relative; transition: color .3s; }
+.tabs button[aria-selected="true"], .tabs button[aria-selected="true"]:hover { color: var(--ink); }
+.pill { position: absolute; left: 0; top: 0; border-radius: 10px; background: var(--gold); transition: translate .45s cubic-bezier(.16, 1, .3, 1), width .45s cubic-bezier(.16, 1, .3, 1); }
+.world { margin-top: 14px; min-height: 5.2em; font-size: 1.1875rem; }
+.world[hidden] { display: none; }
 
-/* nave */
-.nave { background: var(--painel-fundo); padding: var(--vao) 0; }
-.nave .cab { padding: 0 var(--lado); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 24px clamp(32px, 6vw, 96px); align-items: end; margin-bottom: 48px; }
-.nave .par { display: grid; grid-template-columns: 7fr 5fr; gap: 12px; padding: 0 var(--lado); }
-.nave .par div { border-radius: 16px; overflow: hidden; }
-.nave .par img { height: 100%; object-fit: cover; }
-.oficio { padding: 48px var(--lado) 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(24px, 4vw, 64px); }
-.oficio p { margin-top: 8px; }
+/* ship */
+.ship { background: var(--panel-deep); padding: var(--section-gap) 0; }
+.ship .section-head { padding: 0 var(--gutter); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 24px clamp(32px, 6vw, 96px); align-items: end; margin-bottom: 48px; }
+.ship .pair { display: grid; grid-template-columns: 7fr 5fr; gap: 12px; padding: 0 var(--gutter); }
+.ship .pair div { border-radius: 16px; overflow: hidden; }
+.ship .pair img { height: 100%; object-fit: cover; }
+.skills { padding: 48px var(--gutter) 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(24px, 4vw, 64px); }
+.skills p { margin-top: 8px; }
 
-/* fotos */
-.galeria { padding: var(--vao) var(--lado); }
-.galeria h3 { margin: 48px 0 16px; }
-.grade { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
-.grade button { grid-column: span 2; padding: 0; border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9; position: relative; }
-.grade button:nth-child(1), .grade button:nth-child(5) { grid-column: span 4; grid-row: span 2; aspect-ratio: auto; }
-.grade img { height: 100%; object-fit: cover; transition: opacity .2s; }
-.grade button:hover img { opacity: .82; }
-dialog { border: 0; padding: 0; margin: auto; background: none; color: var(--creme); width: min(1600px, 94vw); max-width: none; max-height: none; }
+/* photos */
+.gallery { padding: var(--section-gap) var(--gutter); }
+.gallery h3 { margin: 48px 0 16px; }
+.photo-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.photo-grid button { grid-column: span 2; padding: 0; border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9; position: relative; }
+.photo-grid button:nth-child(1), .photo-grid button:nth-child(5) { grid-column: span 4; grid-row: span 2; aspect-ratio: auto; }
+.photo-grid img { height: 100%; object-fit: cover; transition: opacity .2s; }
+.photo-grid button:hover img { opacity: .82; }
+dialog { border: 0; padding: 0; margin: auto; background: none; color: var(--cream); width: min(1600px, 94vw); max-width: none; max-height: none; }
 dialog::backdrop { background: rgb(4 7 20 / .93); }
 dialog img { border-radius: 10px; aspect-ratio: 16 / 9; max-height: 80vh; object-fit: contain; }
-.barra { display: flex; align-items: center; gap: 8px; padding-top: 10px; }
-.barra p { margin-right: auto; }
-.barra button { min-width: 48px; min-height: 48px; padding: 0 16px; border-radius: 8px; font-weight: 600; background: var(--painel); }
-.barra button:hover { background: #12464f; }
+.dialog-bar { display: flex; align-items: center; gap: 8px; padding-top: 10px; }
+.dialog-bar p { margin-right: auto; }
+.dialog-bar button { min-width: 48px; min-height: 48px; padding: 0 16px; border-radius: 8px; font-weight: 600; background: var(--panel); }
+.dialog-bar button:hover { background: #12464f; }
 
-/* venda */
-.topo nav a.ir { margin-left: 10px; padding: 10px 18px; border-radius: 8px; background: var(--ouro); color: var(--tinta); font-weight: 600; }
-.topo nav a.ir:hover { background: var(--ouro-claro); color: var(--tinta); }
-.topo nav a.ir::after { display: none; }
-.meio { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; margin: clamp(48px, 6vw, 80px) var(--lado) 0; padding-top: 36px; border-top: 1px solid rgb(245 237 218 / .22); }
-.meio p { font: 600 clamp(1.75rem, 3vw, 2.5rem)/1.1 var(--titulo); max-width: 24ch; }
-.valor { font: 700 clamp(4rem, 8vw, 6.5rem)/.9 var(--titulo); margin-top: 28px; }
-.vem-junto { list-style: none; padding: 0; margin-top: 24px; display: grid; gap: 10px; font-size: 1.125rem; }
-.vem-junto li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; }
-.vem-junto li::before { content: ""; width: 9px; height: 17px; margin: 3px 0 0 6px; border: solid var(--tinta); border-width: 0 3px 3px 0; rotate: 42deg; }
-.relogio { margin-top: 28px; padding: 18px 22px; border-radius: 14px; background: var(--tinta); color: var(--creme); width: fit-content; max-width: 100%; }
-.relogio[hidden] { display: none; }
-.relogio p { font-weight: 600; }
-.relogio div { display: flex; gap: 22px; margin-top: 8px; }
-.relogio span { display: grid; font-size: .9375rem; }
-.relogio i { font-style: normal; }
-.relogio b { font: 700 2.5rem/1 var(--titulo); font-variant-numeric: tabular-nums; color: var(--ouro); }
-.aviso a { font-weight: 700; }
-.duvidas { background: var(--painel-fundo); padding: var(--vao) var(--lado); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px clamp(32px, 6vw, 96px); align-items: start; }
-.duvidas details { border-top: 1px solid rgb(245 237 218 / .22); }
-.duvidas details:last-child { border-bottom: 1px solid rgb(245 237 218 / .22); }
-.duvidas summary { display: flex; justify-content: space-between; gap: 20px; padding: 18px 0; font: 700 1.5rem/1.15 var(--titulo); cursor: pointer; list-style: none; }
-.duvidas summary::-webkit-details-marker { display: none; }
-.duvidas summary::after { content: "+"; color: var(--ouro); }
-.duvidas details[open] summary::after { content: "\2212"; }
-.duvidas details p { padding-bottom: 22px; }
-.fixa { position: fixed; inset: auto 0 0; z-index: 19; display: none; align-items: center; justify-content: space-between; gap: 16px; padding: 10px var(--lado) calc(10px + env(safe-area-inset-bottom)); background: var(--noite); border-top: 1px solid rgb(245 237 218 / .22); transition: translate .35s cubic-bezier(.16, 1, .3, 1), visibility .35s; }
-.fixa b { font: 700 1.625rem/1 var(--titulo); }
-.fixa a { display: grid; place-items: center; min-height: 48px; padding: 0 24px; border-radius: 10px; background: var(--ouro); color: var(--tinta); font: 700 1.25rem/1 var(--titulo); text-decoration: none; }
-.fixa:not(.on) { translate: 0 100%; visibility: hidden; }
+/* sales */
+.site-header nav a.nav-cta { margin-left: 10px; padding: 10px 18px; border-radius: 8px; background: var(--gold); color: var(--ink); font-weight: 600; }
+.site-header nav a.nav-cta:hover { background: var(--gold-light); color: var(--ink); }
+.site-header nav a.nav-cta::after { display: none; }
+.mid-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; margin: clamp(48px, 6vw, 80px) var(--gutter) 0; padding-top: 36px; border-top: 1px solid rgb(245 237 218 / .22); }
+.mid-cta p { font: 600 clamp(1.75rem, 3vw, 2.5rem)/1.1 var(--heading-font); max-width: 24ch; }
+.current-price { font: 700 clamp(4rem, 8vw, 6.5rem)/.9 var(--heading-font); margin-top: 28px; }
+.included { list-style: none; padding: 0; margin-top: 24px; display: grid; gap: 10px; font-size: 1.125rem; }
+.included li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; }
+.included li::before { content: ""; width: 9px; height: 17px; margin: 3px 0 0 6px; border: solid var(--ink); border-width: 0 3px 3px 0; rotate: 42deg; }
+.countdown { margin-top: 28px; padding: 18px 22px; border-radius: 14px; background: var(--ink); color: var(--cream); width: fit-content; max-width: 100%; }
+.countdown[hidden] { display: none; }
+.countdown p { font-weight: 600; }
+.countdown div { display: flex; gap: 22px; margin-top: 8px; }
+.countdown span { display: grid; font-size: .9375rem; }
+.countdown i { font-style: normal; }
+.countdown b { font: 700 2.5rem/1 var(--heading-font); font-variant-numeric: tabular-nums; color: var(--gold); }
+.notice a { font-weight: 700; }
+.faq { background: var(--panel-deep); padding: var(--section-gap) var(--gutter); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px clamp(32px, 6vw, 96px); align-items: start; }
+.faq details { border-top: 1px solid rgb(245 237 218 / .22); }
+.faq details:last-child { border-bottom: 1px solid rgb(245 237 218 / .22); }
+.faq summary { display: flex; justify-content: space-between; gap: 20px; padding: 18px 0; font: 700 1.5rem/1.15 var(--heading-font); cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--gold); }
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { padding-bottom: 22px; }
+.sticky-buy { position: fixed; inset: auto 0 0; z-index: 19; display: none; align-items: center; justify-content: space-between; gap: 16px; padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom)); background: var(--night); border-top: 1px solid rgb(245 237 218 / .22); transition: translate .35s cubic-bezier(.16, 1, .3, 1), visibility .35s; }
+.sticky-buy b { font: 700 1.625rem/1 var(--heading-font); }
+.sticky-buy a { display: grid; place-items: center; min-height: 48px; padding: 0 24px; border-radius: 10px; background: var(--gold); color: var(--ink); font: 700 1.25rem/1 var(--heading-font); text-decoration: none; }
+.sticky-buy:not(.on) { translate: 0 100%; visibility: hidden; }
 
-.olho { font-size: 1.125rem; font-weight: 600; color: var(--ouro-claro); margin-bottom: 12px; }
-.sub { margin-top: 16px; font-size: 1.125rem; }
-.manda { display: none; margin-top: 12px; padding: 12px 0; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
-.etapas { background: var(--creme); color: var(--tinta); padding: 0 var(--lado) var(--vao); }
-.etapas h3 { font-size: clamp(1.75rem, 3vw, 2.5rem); padding-top: 36px; border-top: 1px solid rgb(16 41 46 / .22); }
-.etapas ol { list-style: none; padding: 0; margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(24px, 4vw, 64px); counter-reset: e; }
-.etapas li { counter-increment: e; }
-.etapas li::before { content: counter(e); display: block; font: 700 2.75rem/1 var(--titulo); }
-.etapas b { display: block; margin-top: 10px; font: 700 1.5rem/1.15 var(--titulo); }
-.etapas p { margin-top: 6px; }
+.eyebrow { font-size: 1.125rem; font-weight: 600; color: var(--gold-light); margin-bottom: 12px; }
+.subhead { margin-top: 16px; font-size: 1.125rem; }
+.send-link { display: none; margin-top: 12px; padding: 12px 0; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.purchase-steps { background: var(--cream); color: var(--ink); padding: 0 var(--gutter) var(--section-gap); }
+.purchase-steps h3 { font-size: clamp(1.75rem, 3vw, 2.5rem); padding-top: 36px; border-top: 1px solid rgb(16 41 46 / .22); }
+.purchase-steps ol { list-style: none; padding: 0; margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(24px, 4vw, 64px); counter-reset: e; }
+.purchase-steps li { counter-increment: e; }
+.purchase-steps li::before { content: counter(e); display: block; font: 700 2.75rem/1 var(--heading-font); }
+.purchase-steps b { display: block; margin-top: 10px; font: 700 1.5rem/1.15 var(--heading-font); }
+.purchase-steps p { margin-top: 6px; }
 
-/* compra */
-.compra { padding: var(--vao) var(--lado); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 48px clamp(32px, 6vw, 96px); align-items: start; }
-.compra .botoes { margin-top: 32px; }
-.compra > div > p:first-of-type { margin-top: 16px; font-size: 1.1875rem; }
+/* purchase */
+.purchase { padding: var(--section-gap) var(--gutter); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 48px clamp(32px, 6vw, 96px); align-items: start; }
+.purchase .buttons { margin-top: 32px; }
+.purchase > div > p:first-of-type { margin-top: 16px; font-size: 1.1875rem; }
 dl { display: grid; grid-template-columns: auto minmax(0, 1fr); }
 dt, dd { padding: 13px 0; border-top: 1px solid rgb(16 41 46 / .22); }
 dt { font-weight: 600; padding-right: 28px; }
-footer { padding: 36px var(--lado) 44px; display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; font-size: .9375rem; color: #c4cbd6; }
+footer { padding: 36px var(--gutter) 44px; display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; font-size: .9375rem; color: #c4cbd6; }
 
 @media (max-width: 860px) {
-  .topo nav { display: none; }
-  .capa { display: flex; flex-direction: column; gap: 24px; padding-top: 84px; padding-bottom: 8px; }
-  .promo .capa { padding-top: 132px; }
-  .promo .motor { top: 112px; }
-  .faixa { gap: 10px; }
-  .faixa .so-largo { display: none; }
-  .tela { margin: 0; }
-  .tocar { top: 42%; min-height: 56px; padding: 0 22px 0 16px; font-size: 1.25rem; }
-  .chamada, .oficina { grid-template-columns: minmax(0, 1fr); }
-  .nome { flex-direction: column; align-items: start; gap: 16px; }
-  .capa .alpha { margin: 0; }
-  .capa h1 { font-size: clamp(3.25rem, 15vw, 5rem); }
-  .chamada { margin: 0; }
-  .conserto { padding-bottom: 0; }
-  .oficina { gap: 0; margin: 28px calc(var(--lado) * -1) 0; }
-  .motor { top: 64px; z-index: 2; border-radius: 0; aspect-ratio: 16 / 10; }
-  .passos { padding: 0 var(--lado); }
-  .passos li { min-height: 46svh; }
-  .historia, .nave .cab, .compra, .oficio { grid-template-columns: minmax(0, 1fr); }
-  .nave .par { grid-template-columns: minmax(0, 1fr); }
-  .grade { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; }
-  .abas { flex-wrap: nowrap; gap: 0; margin-left: -10px; }
-  .abas button { font-size: 1.375rem; padding: 12px 10px; }
-  .grade button { grid-column: span 1; }
-  .grade button:nth-child(1), .grade button:nth-child(5) { grid-column: span 2; grid-row: auto; aspect-ratio: 16 / 9; }
-  .mundo { min-height: 8em; }
-  .bt { flex: 1 1 100%; }
-  .duvidas { grid-template-columns: minmax(0, 1fr); }
-  .etapas ol { grid-template-columns: minmax(0, 1fr); }
-  .manda { display: inline-block; }
-  .meio .bt { flex: 1 1 100%; }
-  .fixa { display: flex; }
+  .site-header nav { display: none; }
+  .hero { display: flex; flex-direction: column; gap: 24px; padding-top: 84px; padding-bottom: 8px; }
+  .promo .hero { padding-top: 132px; }
+  .promo .engine { top: 112px; }
+  .promo-bar { gap: 10px; }
+  .promo-bar .wide-only { display: none; }
+  .screen { margin: 0; }
+  .play { top: 42%; min-height: 56px; padding: 0 22px 0 16px; font-size: 1.25rem; }
+  .pitch, .workshop { grid-template-columns: minmax(0, 1fr); }
+  .title-row { flex-direction: column; align-items: start; gap: 16px; }
+  .hero .alpha { margin: 0; }
+  .hero h1 { font-size: clamp(3.25rem, 15vw, 5rem); }
+  .pitch { margin: 0; }
+  .repair { padding-bottom: 0; }
+  .workshop { gap: 0; margin: 28px calc(var(--gutter) * -1) 0; }
+  .engine { top: 64px; z-index: 2; border-radius: 0; aspect-ratio: 16 / 10; }
+  .steps { padding: 0 var(--gutter); }
+  .steps li { min-height: 46svh; }
+  .story, .ship .section-head, .purchase, .skills { grid-template-columns: minmax(0, 1fr); }
+  .ship .pair { grid-template-columns: minmax(0, 1fr); }
+  .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; }
+  .tabs { flex-wrap: nowrap; gap: 0; margin-left: -10px; }
+  .tabs button { font-size: 1.375rem; padding: 12px 10px; }
+  .photo-grid button { grid-column: span 1; }
+  .photo-grid button:nth-child(1), .photo-grid button:nth-child(5) { grid-column: span 2; grid-row: auto; aspect-ratio: 16 / 9; }
+  .world { min-height: 8em; }
+  .btn { flex: 1 1 100%; }
+  .faq { grid-template-columns: minmax(0, 1fr); }
+  .purchase-steps ol { grid-template-columns: minmax(0, 1fr); }
+  .send-link { display: inline-block; }
+  .mid-cta .btn { flex: 1 1 100%; }
+  .sticky-buy { display: flex; }
   footer { padding-bottom: 104px; }
 }
 @media (max-width: 600px) and (orientation: portrait) {
-  .tela { aspect-ratio: 9 / 16; width: min(100%, calc(50svh * 9 / 16)); align-self: center; }
-  .tocar { white-space: nowrap; top: 50%; }
+  .screen { aspect-ratio: 9 / 16; width: min(100%, calc(50svh * 9 / 16)); align-self: center; }
+  .play { white-space: nowrap; top: 50%; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -305,91 +305,91 @@ footer { padding: 36px var(--lado) 44px; display: flex; flex-wrap: wrap; gap: 8p
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-<a class="pular" href="#conteudo" data-t="pular">Pular para o conteúdo</a>
+<a class="skip" href="#content" data-t="skip">Pular para o conteúdo</a>
 
-<a class="faixa" id="faixa" href="#comprar" hidden><span class="so-largo" data-t="fx_3" id="fx-novo">Preço novo</span><span class="so-largo com-prazo" data-t="fx_1">Em promoção</span><span><s data-cheio></s> <span data-preco></span></span><span class="so-largo com-prazo" data-t="fx_2">Termina em</span><b class="com-prazo" id="faixa-tempo"></b></a>
-<header class="topo">
-  <a class="marca" href="#inicio">Trust in the Rust</a>
+<a class="promo-bar" id="promo-bar" href="#buy" hidden><span class="wide-only" data-t="fx_3" id="promo-new">Preço novo</span><span class="wide-only timed" data-t="fx_1">Em promoção</span><span><s data-full-price></s> <span data-price></span></span><span class="wide-only timed" data-t="fx_2">Termina em</span><b class="timed" id="promo-time"></b></a>
+<header class="site-header">
+  <a class="brand" href="#top">Trust in the Rust</a>
   <nav aria-label="Seções" data-ta="nav">
-    <a href="#mundos" data-t="n1">Mundos</a>
-    <a href="#nave" data-t="n2">Conserto</a>
-    <a href="#fotos" data-t="n3">Fotos</a>
-    <a class="ir" href="#comprar" data-t="n4">Comprar</a>
+    <a href="#worlds" data-t="n1">Mundos</a>
+    <a href="#ship" data-t="n2">Conserto</a>
+    <a href="#photos" data-t="n3">Fotos</a>
+    <a class="nav-cta" href="#buy" data-t="n4">Comprar</a>
   </nav>
-  <a class="discord" id="discord" href="#inicio" aria-label="Comunidade no Discord" data-ta="dc"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
-  <p class="dc-aviso" id="dc-aviso" role="status"></p>
-  <button class="lingua" type="button" id="lingua" lang="en" aria-label="Switch to English">EN</button>
+  <a class="discord" id="discord" href="#top" aria-label="Comunidade no Discord" data-ta="dc"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
+  <p class="dc-notice" id="dc-notice" role="status"></p>
+  <button class="lang-toggle" type="button" id="lang-toggle" lang="en" aria-label="Switch to English">EN</button>
 </header>
 
-<main id="conteudo">
-<section class="capa" id="inicio">
+<main id="content">
+<section class="hero" id="top">
   <picture>
-    <source media="(max-width: 860px)" srcset="img/farol-800.webp">
-    <img src="img/farol-1600.webp" width="1600" height="900" fetchpriority="high" alt="O Farol, uma torre branca numa ilha que flutua no espaço, com a nave Alvorada pousada ao lado" data-tt="a_farol">
+    <source media="(max-width: 860px)" srcset="img/lighthouse-800.webp">
+    <img src="img/lighthouse-1600.webp" width="1600" height="900" fetchpriority="high" alt="O Farol, uma torre branca numa ilha que flutua no espaço, com a nave Alvorada pousada ao lado" data-tt="a_lighthouse">
   </picture>
-  <div class="nome">
-    <div><p class="olho entra" data-t="olho">Aventura espacial em alpha, para PC</p>
-    <h1><span class="sobe"><span>Trust in</span></span> <span class="sobe"><span>the Rust</span></span></h1></div>
+  <div class="title-row">
+    <div><p class="eyebrow enter" data-t="eyebrow">Aventura espacial em alpha, para PC</p>
+    <h1><span class="rise"><span>Trust in</span></span> <span class="rise"><span>the Rust</span></span></h1></div>
   </div>
-  <div class="tela entra">
+  <div class="screen enter">
     <video id="trailer" controls playsinline preload="none" width="1600" height="900" poster="video/trailer.jpg" aria-label="Trailer do jogo" data-ta="a_trailer"><source src="video/trailer.mp4" type="video/mp4"></video>
     <script>
-    // celular em pé usa o vídeo vertical
+    // portrait phones get the vertical video
     if (matchMedia("(max-width: 600px) and (orientation: portrait)").matches) { const v = document.getElementById("trailer"); v.poster = "video/trailer-vertical.jpg"; v.src = "video/trailer-vertical.mp4"; }
     </script>
-    <button type="button" class="tocar" id="tocar"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg><span data-t="ver">Ver o trailer</span></button>
+    <button type="button" class="play" id="play"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg><span data-t="watch">Ver o trailer</span></button>
   </div>
-  <div class="chamada">
-      <p class="lema vem" data-t="lema">Seu filho sumiu. Sua nave mal voa. Vá mesmo assim.</p>
+  <div class="pitch">
+      <p class="tagline reveal" data-t="tagline">Seu filho sumiu. Sua nave mal voa. Vá mesmo assim.</p>
       <div>
-      <p class="sub vem" data-t="sub">Pouse em quatro planetas com uma nave velha que você mesmo conserta, peça por peça, seguindo as cartas do seu filho.</p>
-      <div class="botoes vem" style="margin-top:24px">
-        <a class="bt bt-itch" data-itch href="#comprar"><b data-t="b_itch">Comprar e jogar</b><span><s data-cheio hidden></s> <span data-preco>US$ 4,95</span> <span data-t="no_itch">no itch.io</span></span></a>
-        <span class="bt bt-steam"><b>Steam</b><span data-t="b_steam">Em breve</span></span>
+      <p class="subhead reveal" data-t="subhead">Pouse em quatro planetas com uma nave velha que você mesmo conserta, peça por peça, seguindo as cartas do seu filho.</p>
+      <div class="buttons reveal" style="margin-top:24px">
+        <a class="btn btn-itch" data-itch href="#buy"><b data-t="b_itch">Comprar e jogar</b><span><s data-full-price hidden></s> <span data-price>US$ 4,95</span> <span data-t="on_itch">no itch.io</span></span></a>
+        <span class="btn btn-steam"><b>Steam</b><span data-t="b_steam">Em breve</span></span>
       </div>
-      <p class="so-pc vem" data-t="pc">Só para PC com Windows 64 bits. Não roda em celular, tablet ou navegador.</p>
-      <button type="button" class="manda" id="manda" data-t="manda">Está no celular? Mande o link para o seu PC</button>
-      <p class="aviso" role="status" data-aviso></p>
+      <p class="pc-only reveal" data-t="pc">Só para PC com Windows 64 bits. Não roda em celular, tablet ou navegador.</p>
+      <button type="button" class="send-link" id="send-link" data-t="send_link">Está no celular? Mande o link para o seu PC</button>
+      <p class="notice" role="status" data-notice></p>
       </div>
   </div>
 </section>
 
-<section class="mundos" id="mundos">
-  <div class="fotos">
-    <img class="on" data-m="verdel" src="img/verdel-1600.webp" loading="lazy" alt="Campo verde de Verdel com um javali-espinho ao fundo" data-tt="a_verdel">
-    <img data-m="cinzal" src="img/cinzal-1600.webp" loading="lazy" alt="Planície laranja de Cinzal com uma Couraça, um besouro gigante" data-tt="a_cinzal">
-    <img data-m="nivea" src="img/nivea-1600.webp" loading="lazy" alt="Neve e montanhas em Nívea, com um lobo-geada à frente" data-tt="a_nivea">
-    <img data-m="aurea" src="img/aurea-1600.webp" loading="lazy" alt="Praça de Porto Lume, em Áurea, com torre, barracas e árvores cor-de-rosa" data-tt="a_aurea">
+<section class="worlds" id="worlds">
+  <div class="photos">
+    <img class="on" data-world="verdel" src="img/verdel-1600.webp" loading="lazy" alt="Campo verde de Verdel com um javali-espinho ao fundo" data-tt="a_verdel">
+    <img data-world="cinzal" src="img/cinzal-1600.webp" loading="lazy" alt="Planície laranja de Cinzal com uma Couraça, um besouro gigante" data-tt="a_cinzal">
+    <img data-world="nivea" src="img/nivea-1600.webp" loading="lazy" alt="Neve e montanhas em Nívea, com um lobo-geada à frente" data-tt="a_nivea">
+    <img data-world="aurea" src="img/aurea-1600.webp" loading="lazy" alt="Praça de Porto Lume, em Áurea, com torre, barracas e árvores cor-de-rosa" data-tt="a_aurea">
   </div>
   <div>
-    <h2 class="vem" data-t="m_t">Explore quatro planetas livremente</h2>
-    <p class="livre vem" data-t="m_1">Viu uma ruína do alto? Pouse do lado dela. Dali você segue a pé, de moto ou montado numa criatura.</p>
+    <h2 class="reveal" data-t="m_t">Explore quatro planetas livremente</h2>
+    <p class="freedom reveal" data-t="m_1">Viu uma ruína do alto? Pouse do lado dela. Dali você segue a pé, de moto ou montado numa criatura.</p>
   </div>
   <div>
-    <div class="abas" role="tablist" aria-label="Mundos" data-ta="m_abas">
-      <span class="pilula" id="pilula" role="presentation"></span>
+    <div class="tabs" role="tablist" aria-label="Mundos" data-ta="m_tabs">
+      <span class="pill" id="pill" role="presentation"></span>
       <button role="tab" id="t-verdel" aria-controls="p-verdel" aria-selected="true">Verdel</button>
       <button role="tab" id="t-cinzal" aria-controls="p-cinzal" aria-selected="false" tabindex="-1">Cinzal</button>
       <button role="tab" id="t-nivea" aria-controls="p-nivea" aria-selected="false" tabindex="-1">Nívea</button>
       <button role="tab" id="t-aurea" aria-controls="p-aurea" aria-selected="false" tabindex="-1">Áurea</button>
     </div>
-    <p class="mundo" role="tabpanel" id="p-verdel" aria-labelledby="t-verdel" data-t="m_verdel">Campos altos, ruínas e javalis que investem sem aviso. Quando a tempestade elétrica chega, corra para um abrigo ou colha os cristais em dobro.</p>
-    <p class="mundo" role="tabpanel" id="p-cinzal" aria-labelledby="t-cinzal" data-t="m_cinzal" hidden>Terra quente e chuva de cinzas. As Couraças são blindadas de frente, então aprenda a dar a volta. Gelo é o que mais dói nelas.</p>
-    <p class="mundo" role="tabpanel" id="p-nivea" aria-labelledby="t-nivea" data-t="m_nivea" hidden>Neve até onde a vista alcança e lobos que caçam em matilha. Leve uma bateria térmica, porque a nevasca não espera.</p>
-    <p class="mundo" role="tabpanel" id="p-aurea" aria-labelledby="t-aurea" data-t="m_aurea" hidden>Em Porto Lume tem mercado, oficina e gente para conversar. Venda a carga, encha o tanque e ouça as fofocas.</p>
+    <p class="world" role="tabpanel" id="p-verdel" aria-labelledby="t-verdel" data-t="m_verdel">Campos altos, ruínas e javalis que investem sem aviso. Quando a tempestade elétrica chega, corra para um abrigo ou colha os cristais em dobro.</p>
+    <p class="world" role="tabpanel" id="p-cinzal" aria-labelledby="t-cinzal" data-t="m_cinzal" hidden>Terra quente e chuva de cinzas. As Couraças são blindadas de frente, então aprenda a dar a volta. Gelo é o que mais dói nelas.</p>
+    <p class="world" role="tabpanel" id="p-nivea" aria-labelledby="t-nivea" data-t="m_nivea" hidden>Neve até onde a vista alcança e lobos que caçam em matilha. Leve uma bateria térmica, porque a nevasca não espera.</p>
+    <p class="world" role="tabpanel" id="p-aurea" aria-labelledby="t-aurea" data-t="m_aurea" hidden>Em Porto Lume tem mercado, oficina e gente para conversar. Venda a carga, encha o tanque e ouça as fofocas.</p>
   </div>
 </section>
 
-<section class="conserto" id="nave">
-  <h2 class="vem" data-t="r_t">Conserte a nave com as próprias mãos</h2>
-  <p class="vem" data-t="r_1">O motor fica embaixo do chão do corredor. Quando ele falha, você se ajoelha e resolve peça por peça.</p>
-  <div class="oficina">
-    <div class="motor" data-passo="0"><div>
-      <img class="on" src="img/motor-aberto-1600.webp" srcset="img/motor-aberto-800.webp 800w, img/motor-aberto-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" loading="lazy" alt="Motor da Alvorada aberto no chão, com velas, ventilador, baterias e mostradores" data-tt="a_m1">
-      <img src="img/motor-vela-1600.webp" srcset="img/motor-vela-800.webp 800w, img/motor-vela-1600.webp 1600w" sizes="(max-width: 860px) 200vw, 1600px" loading="lazy" alt="Chave inglesa presa numa vela apagada do motor" data-tt="a_conserto">
-      <img src="img/motor-tanque-1600.webp" srcset="img/motor-tanque-800.webp 800w, img/motor-tanque-1600.webp 1600w" sizes="(max-width: 860px) 130vw, 1600px" loading="lazy" alt="Galão vermelho enchendo o tanque do motor" data-tt="a_abastecer">
+<section class="repair" id="ship">
+  <h2 class="reveal" data-t="r_t">Conserte a nave com as próprias mãos</h2>
+  <p class="reveal" data-t="r_1">O motor fica embaixo do chão do corredor. Quando ele falha, você se ajoelha e resolve peça por peça.</p>
+  <div class="workshop">
+    <div class="engine" data-step="0"><div>
+      <img class="on" src="img/engine-open-1600.webp" srcset="img/engine-open-800.webp 800w, img/engine-open-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" loading="lazy" alt="Motor da Alvorada aberto no chão, com velas, ventilador, baterias e mostradores" data-tt="a_engine">
+      <img src="img/engine-spark-1600.webp" srcset="img/engine-spark-800.webp 800w, img/engine-spark-1600.webp 1600w" sizes="(max-width: 860px) 200vw, 1600px" loading="lazy" alt="Chave inglesa presa numa vela apagada do motor" data-tt="a_repair">
+      <img src="img/engine-tank-1600.webp" srcset="img/engine-tank-800.webp 800w, img/engine-tank-1600.webp 1600w" sizes="(max-width: 860px) 130vw, 1600px" loading="lazy" alt="Galão vermelho enchendo o tanque do motor" data-tt="a_refuel">
     </div></div>
-    <ol class="passos">
+    <ol class="steps">
       <li class="on"><h3 data-t="r1t">Abra a tampa</h3><p data-t="r1">Levante a tampa e leia os mostradores. Eles contam o que está errado antes de o motor morrer.</p></li>
       <li><h3 data-t="r2t">Troque a vela queimada</h3><p data-t="r2">Solte com a chave inglesa, encaixe a nova e aperte. Se ficar frouxa, ela volta a falhar no meio do voo.</p></li>
       <li><h3 data-t="r3t">Encha o tanque e dê partida</h3><p data-t="r3">Despeje o galão, puxe a alavanca e escute o motor pegar. Aí é só decolar.</p></li>
@@ -397,82 +397,82 @@ footer { padding: 36px var(--lado) 44px; display: flex; flex-wrap: wrap; gap: 8p
   </div>
 </section>
 
-<section class="nave" id="bordo">
-  <div class="cab">
-    <h2 class="vem" data-t="v_t">Você pilota de dentro da nave, olhando os mostradores</h2>
-    <p class="vem" data-t="v_1">A Alvorada tem corredor, cabine e motor, e você anda por ela durante a viagem. Se uma peça quebra no meio do voo, alguém precisa levantar e consertar.</p>
+<section class="ship" id="aboard">
+  <div class="section-head">
+    <h2 class="reveal" data-t="v_t">Você pilota de dentro da nave, olhando os mostradores</h2>
+    <p class="reveal" data-t="v_1">A Alvorada tem corredor, cabine e motor, e você anda por ela durante a viagem. Se uma peça quebra no meio do voo, alguém precisa levantar e consertar.</p>
   </div>
-  <div class="par">
-    <div class="corta"><img src="img/cabine-1600.webp" srcset="img/cabine-800.webp 800w, img/cabine-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 55vw" width="1600" height="900" loading="lazy" alt="Cabine da Alvorada com painel de madeira, mostradores redondos e lampiões pendurados" data-tt="a_cabine"></div>
-    <div class="corta"><img src="img/corredor-1600.webp" srcset="img/corredor-800.webp 800w, img/corredor-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 38vw" width="1600" height="900" loading="lazy" alt="Corredor da nave em arcos de madeira, com tapete verde e lampiões" data-tt="a_corredor"></div>
+  <div class="pair">
+    <div class="reveal-clip"><img src="img/cockpit-1600.webp" srcset="img/cockpit-800.webp 800w, img/cockpit-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 55vw" width="1600" height="900" loading="lazy" alt="Cabine da Alvorada com painel de madeira, mostradores redondos e lampiões pendurados" data-tt="a_cockpit"></div>
+    <div class="reveal-clip"><img src="img/corridor-1600.webp" srcset="img/corridor-800.webp 800w, img/corridor-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 38vw" width="1600" height="900" loading="lazy" alt="Corredor da nave em arcos de madeira, com tapete verde e lampiões" data-tt="a_corridor"></div>
   </div>
-  <div class="oficio">
+  <div class="skills">
     <div><h3 data-t="o2t">Lute no tempo certo</h3><p data-t="o2">Defenda na hora exata e o tiro volta para quem atirou. Raio, brasa e gelo mudam o que cada criatura sente.</p></div>
     <div><h3 data-t="o3t">Leve gente junto</h3><p data-t="o3">Suri e Bram cuidam da nave, brigam por comida e descem com você. Escolha quem fica em cada posto.</p></div>
   </div>
-  <div class="meio">
+  <div class="mid-cta">
     <p data-t="x_1">A Alvorada está no celeiro, esperando alguém que saiba usar uma chave inglesa.</p>
-    <a class="bt bt-itch" href="#comprar"><b data-t="x_2">Quero consertar essa nave</b><span data-preco>US$ 4,95</span></a>
+    <a class="btn btn-itch" href="#buy"><b data-t="x_2">Quero consertar essa nave</b><span data-price>US$ 4,95</span></a>
   </div>
 </section>
 
-<section class="historia claro">
+<section class="story light">
   <div>
-    <h2 class="vem" data-t="h_t">Ícaro foi embora e deixou cartas pelo caminho</h2>
-    <p class="vem" data-t="h_1">Você é Órion. O Farol, a luz que permite viajar entre os sistemas, está apagado. Seu filho foi atrás de quem mandou apagar.</p>
-    <p class="vem" data-t="h_2">Para segui-lo, você tem uma nave parada num celeiro, dois companheiros teimosos e uma lista de peças faltando. O resto se acha na sucata.</p>
+    <h2 class="reveal" data-t="h_t">Ícaro foi embora e deixou cartas pelo caminho</h2>
+    <p class="reveal" data-t="h_1">Você é Órion. O Farol, a luz que permite viajar entre os sistemas, está apagado. Seu filho foi atrás de quem mandou apagar.</p>
+    <p class="reveal" data-t="h_2">Para segui-lo, você tem uma nave parada num celeiro, dois companheiros teimosos e uma lista de peças faltando. O resto se acha na sucata.</p>
   </div>
-  <figure class="corta"><img src="img/restal-1600.webp" srcset="img/restal-800.webp 800w, img/restal-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 50vw" width="1600" height="900" loading="lazy" alt="Órion de costas na praça de Restal, uma vila de casas de madeira e tijolo num planeta cor de ferrugem" data-tt="a_restal"></figure>
+  <figure class="reveal-clip"><img src="img/restal-1600.webp" srcset="img/restal-800.webp 800w, img/restal-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 50vw" width="1600" height="900" loading="lazy" alt="Órion de costas na praça de Restal, uma vila de casas de madeira e tijolo num planeta cor de ferrugem" data-tt="a_restal"></figure>
 </section>
 
-<section class="galeria" id="fotos">
-  <h2 class="vem" data-t="g_t">Imagens tiradas direto do jogo</h2>
-  <h3 class="vem" data-t="g_h">Outros planetas no horizonte</h3>
-  <div class="grade">
-    <button type="button" class="corta"><img src="img/horizonte-verdel-1600.webp" srcset="img/horizonte-verdel-800.webp 800w, img/horizonte-verdel-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 62vw" loading="lazy" alt="Órion num campo de Verdel, com Cinzal enorme no céu entre nuvens de tempestade" data-tt="a_hverdel"></button>
-    <button type="button" class="corta"><img src="img/horizonte-nivea-800.webp" loading="lazy" alt="Órion na neve de Nívea, com outro planeta atrás das nuvens" data-tt="a_hnivea"></button>
-    <button type="button" class="corta"><img src="img/horizonte-aurea-800.webp" loading="lazy" alt="Verdel aparece atrás de uma montanha dourada de Áurea" data-tt="a_haurea"></button>
+<section class="gallery" id="photos">
+  <h2 class="reveal" data-t="g_t">Imagens tiradas direto do jogo</h2>
+  <h3 class="reveal" data-t="g_h">Outros planetas no horizonte</h3>
+  <div class="photo-grid">
+    <button type="button" class="reveal-clip"><img src="img/horizon-verdel-1600.webp" srcset="img/horizon-verdel-800.webp 800w, img/horizon-verdel-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 62vw" loading="lazy" alt="Órion num campo de Verdel, com Cinzal enorme no céu entre nuvens de tempestade" data-tt="a_horizon_verdel"></button>
+    <button type="button" class="reveal-clip"><img src="img/horizon-nivea-800.webp" loading="lazy" alt="Órion na neve de Nívea, com outro planeta atrás das nuvens" data-tt="a_horizon_nivea"></button>
+    <button type="button" class="reveal-clip"><img src="img/horizon-aurea-800.webp" loading="lazy" alt="Verdel aparece atrás de uma montanha dourada de Áurea" data-tt="a_horizon_aurea"></button>
   </div>
-  <h3 class="vem" data-t="g_b">Chefes</h3>
-  <div class="grade">
-    <button type="button" class="corta"><img src="img/colosso-1600.webp" srcset="img/colosso-800.webp 800w, img/colosso-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 62vw" loading="lazy" alt="O Colosso, um gigante de pedra coberto de plantas, anda na direção de Órion" data-tt="a_colosso"></button>
-    <button type="button" class="corta"><img src="img/leviata-800.webp" loading="lazy" alt="O Leviatã, um peixe gigante de madeira e osso, nada no espaço" data-tt="a_leviata"></button>
-    <button type="button" class="corta"><img src="img/devorador-800.webp" loading="lazy" alt="Um Devorador da Maré e uma nave corsária entre pedras, perto de um planeta" data-tt="a_devorador"></button>
+  <h3 class="reveal" data-t="g_b">Chefes</h3>
+  <div class="photo-grid">
+    <button type="button" class="reveal-clip"><img src="img/colossus-1600.webp" srcset="img/colossus-800.webp 800w, img/colossus-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 62vw" loading="lazy" alt="O Colosso, um gigante de pedra coberto de plantas, anda na direção de Órion" data-tt="a_colossus"></button>
+    <button type="button" class="reveal-clip"><img src="img/leviathan-800.webp" loading="lazy" alt="O Leviatã, um peixe gigante de madeira e osso, nada no espaço" data-tt="a_leviathan"></button>
+    <button type="button" class="reveal-clip"><img src="img/devourer-800.webp" loading="lazy" alt="Um Devorador da Maré e uma nave corsária entre pedras, perto de um planeta" data-tt="a_devourer"></button>
   </div>
-  <h3 class="vem" data-t="g_m">Pelo caminho</h3>
-  <div class="grade">
-    <button type="button" class="corta"><img src="img/voo-1600.webp" srcset="img/voo-800.webp 800w, img/voo-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 62vw" loading="lazy" alt="A Alvorada voando sobre os rios de Verdel" data-tt="a_voo"></button>
-    <button type="button" class="corta"><img src="img/moto-800.webp" loading="lazy" alt="Moto flutuante em forma de pássaro diante do celeiro da nave" data-tt="a_moto"></button>
-    <button type="button" class="corta"><img src="img/luta-800.webp" loading="lazy" alt="Órion acerta um Oco com a espada" data-tt="a_luta"></button>
-    <button type="button" class="corta"><img src="img/orion-800.webp" loading="lazy" alt="Órion diante das montanhas de Nívea" data-tt="a_orion"></button>
-    <button type="button" class="corta"><img src="img/rainha-1600.webp" srcset="img/rainha-800.webp 800w, img/rainha-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 62vw" loading="lazy" alt="Destroço de uma nave gigante com cabeça de cisne coroado, flutuando perto de um planeta" data-tt="a_rainha"></button>
-    <button type="button" class="corta"><img src="img/salao-800.webp" loading="lazy" alt="Salão de luxo da nave Soberana, com piano, fonte e vitrais" data-tt="a_salao"></button>
+  <h3 class="reveal" data-t="g_m">Pelo caminho</h3>
+  <div class="photo-grid">
+    <button type="button" class="reveal-clip"><img src="img/flight-1600.webp" srcset="img/flight-800.webp 800w, img/flight-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 62vw" loading="lazy" alt="A Alvorada voando sobre os rios de Verdel" data-tt="a_flight"></button>
+    <button type="button" class="reveal-clip"><img src="img/hoverbike-800.webp" loading="lazy" alt="Moto flutuante em forma de pássaro diante do celeiro da nave" data-tt="a_hoverbike"></button>
+    <button type="button" class="reveal-clip"><img src="img/fight-800.webp" loading="lazy" alt="Órion acerta um Oco com a espada" data-tt="a_fight"></button>
+    <button type="button" class="reveal-clip"><img src="img/orion-800.webp" loading="lazy" alt="Órion diante das montanhas de Nívea" data-tt="a_orion"></button>
+    <button type="button" class="reveal-clip"><img src="img/queen-1600.webp" srcset="img/queen-800.webp 800w, img/queen-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 62vw" loading="lazy" alt="Destroço de uma nave gigante com cabeça de cisne coroado, flutuando perto de um planeta" data-tt="a_queen"></button>
+    <button type="button" class="reveal-clip"><img src="img/lounge-800.webp" loading="lazy" alt="Salão de luxo da nave Soberana, com piano, fonte e vitrais" data-tt="a_lounge"></button>
   </div>
 </section>
 
-<section class="compra claro" id="comprar">
+<section class="purchase light" id="buy">
   <div>
-    <h2 class="vem" data-t="c_t">Pegue a chave inglesa. Seu filho está lá fora.</h2>
+    <h2 class="reveal" data-t="c_t">Pegue a chave inglesa. Seu filho está lá fora.</h2>
     <p data-t="c_1">Você paga uma vez. Não tem compra dentro do jogo nem anúncio.</p>
-    <p class="antes" id="antes" hidden><s data-cheio></s></p>
-    <p class="valor" data-preco>US$ 4,95</p>
-    <ul class="vem-junto">
+    <p class="old-price" id="old-price" hidden><s data-full-price></s></p>
+    <p class="current-price" data-price>US$ 4,95</p>
+    <ul class="included">
       <li data-t="i1">Quatro planetas para explorar a pé, de moto ou montado</li>
       <li data-t="i2">Uma nave inteira para pilotar e consertar peça por peça</li>
       <li data-t="i3">Chefes gigantes em terra e no espaço</li>
       <li data-t="i4">Joga sem internet, em português ou inglês</li>
     </ul>
-    <div class="relogio" id="relogio" hidden>
-      <p id="relogio-texto"></p>
-      <div role="timer"><span><b data-r="0"></b><i data-t="t_d">dias</i></span><span><b data-r="1"></b><i data-t="t_h">horas</i></span><span><b data-r="2"></b><i data-t="t_m">min</i></span><span><b data-r="3"></b><i data-t="t_s">seg</i></span></div>
+    <div class="countdown" id="countdown" hidden>
+      <p id="countdown-text"></p>
+      <div role="timer"><span><b data-part="0"></b><i data-t="t_d">dias</i></span><span><b data-part="1"></b><i data-t="t_h">horas</i></span><span><b data-part="2"></b><i data-t="t_m">min</i></span><span><b data-part="3"></b><i data-t="t_s">seg</i></span></div>
     </div>
-    <div class="botoes">
-      <a class="bt bt-itch" data-itch href="#comprar"><b data-t="b_itch">Comprar e jogar</b><span><s data-cheio hidden></s> <span data-preco>US$ 4,95</span> <span data-t="no_itch">no itch.io</span></span></a>
-      <span class="bt bt-steam"><b>Steam</b><span data-t="b_steam">Em breve</span></span>
+    <div class="buttons">
+      <a class="btn btn-itch" data-itch href="#buy"><b data-t="b_itch">Comprar e jogar</b><span><s data-full-price hidden></s> <span data-price>US$ 4,95</span> <span data-t="on_itch">no itch.io</span></span></a>
+      <span class="btn btn-steam"><b>Steam</b><span data-t="b_steam">Em breve</span></span>
     </div>
-    <p class="preco-nota" data-t="c_nota">O itch.io cobra em dólar. No Brasil dá cerca de R$ {r}, conforme o câmbio do dia.</p>
-    <p class="so-pc" data-t="pc">Só para PC com Windows 64 bits. Não roda em celular, tablet ou navegador.</p>
-    <p class="aviso" role="status" data-aviso></p>
+    <p class="price-note" data-t="c_note">O itch.io cobra em dólar. No Brasil dá cerca de R$ {r}, conforme o câmbio do dia.</p>
+    <p class="pc-only" data-t="pc">Só para PC com Windows 64 bits. Não roda em celular, tablet ou navegador.</p>
+    <p class="notice" role="status" data-notice></p>
   </div>
   <dl>
     <dt data-t="d0">Estúdio</dt><dd>Aero Studios</dd>
@@ -486,73 +486,73 @@ footer { padding: 36px var(--lado) 44px; display: flex; flex-wrap: wrap; gap: 8p
   </dl>
 </section>
 
-<section class="etapas">
-  <h3 class="vem" data-t="e_t">Da compra à decolagem</h3>
+<section class="purchase-steps">
+  <h3 class="reveal" data-t="e_t">Da compra à decolagem</h3>
   <ol>
-    <li class="vem"><b data-t="e1t">Pague no itch.io</b><p data-t="e1">Cartão ou PayPal. A confirmação chega no seu e-mail.</p></li>
-    <li class="vem"><b data-t="e2t">Baixe e extraia</b><p data-t="e2">São cerca de 750 MB. Extraia o .zip numa pasta do seu PC.</p></li>
-    <li class="vem"><b data-t="e3t">Abra e jogue</b><p data-t="e3">Abra TrustInTheRust.exe. Se o Windows avisar que não conhece o jogo, clique em "Mais informações" e em "Executar assim mesmo".</p></li>
+    <li class="reveal"><b data-t="e1t">Pague no itch.io</b><p data-t="e1">Cartão ou PayPal. A confirmação chega no seu e-mail.</p></li>
+    <li class="reveal"><b data-t="e2t">Baixe e extraia</b><p data-t="e2">São cerca de 750 MB. Extraia o .zip numa pasta do seu PC.</p></li>
+    <li class="reveal"><b data-t="e3t">Abra e jogue</b><p data-t="e3">Abra TrustInTheRust.exe. Se o Windows avisar que não conhece o jogo, clique em "Mais informações" e em "Executar assim mesmo".</p></li>
   </ol>
 </section>
 
-<section class="duvidas">
-  <h2 class="vem" data-t="q_t">Antes de comprar</h2>
+<section class="faq">
+  <h2 class="reveal" data-t="q_t">Antes de comprar</h2>
   <div>
-    <details open><summary data-t="q1">Roda no meu PC?</summary><p data-t="q1r">Precisa de Windows 64 bits e placa de vídeo com Vulkan. Testamos numa NVIDIA GeForce GTX 1080. Em placas mais fracas ainda não testamos.</p></details>
-    <details><summary data-t="q2">O jogo já está pronto?</summary><p data-t="q2r">Ainda não. É uma versão alpha: dá para jogar, mas você pode encontrar falhas e coisas que ainda vão mudar. No Discord você conta o que achou e avisa o que quebrou.</p></details>
-    <details><summary data-t="q3">Tem compra dentro do jogo?</summary><p data-t="q3r">Não. O dinheiro do jogo se ganha jogando, vendendo carga e sucata.</p></details>
-    <details><summary data-t="q4">Quanto espaço ocupa?</summary><p data-t="q4r">O download tem cerca de 750 MB. Reserve 2 GB livres para baixar e extrair.</p></details>
-    <details><summary data-t="q5">Dá para jogar com controle?</summary><p data-t="q5r">Sim. Funciona com controle ou com teclado e mouse.</p></details>
+    <details open><summary data-t="q1">Roda no meu PC?</summary><p data-t="q1a">Precisa de Windows 64 bits e placa de vídeo com Vulkan. Testamos numa NVIDIA GeForce GTX 1080. Em placas mais fracas ainda não testamos.</p></details>
+    <details><summary data-t="q2">O jogo já está pronto?</summary><p data-t="q2a">Ainda não. É uma versão alpha: dá para jogar, mas você pode encontrar falhas e coisas que ainda vão mudar. No Discord você conta o que achou e avisa o que quebrou.</p></details>
+    <details><summary data-t="q3">Tem compra dentro do jogo?</summary><p data-t="q3a">Não. O dinheiro do jogo se ganha jogando, vendendo carga e sucata.</p></details>
+    <details><summary data-t="q4">Quanto espaço ocupa?</summary><p data-t="q4a">O download tem cerca de 750 MB. Reserve 2 GB livres para baixar e extrair.</p></details>
+    <details><summary data-t="q5">Dá para jogar com controle?</summary><p data-t="q5a">Sim. Funciona com controle ou com teclado e mouse.</p></details>
   </div>
 </section>
 </main>
 
-<div class="fixa" id="fixa"><b data-preco>US$ 4,95</b><a href="#comprar" data-t="n4">Comprar</a></div>
+<div class="sticky-buy" id="sticky-buy"><b data-price>US$ 4,95</b><a href="#buy" data-t="n4">Comprar</a></div>
 
 <footer>
   <span>Trust in the Rust (alpha)</span>
   <span data-t="f">Um jogo da Aero Studios</span>
 </footer>
 
-<dialog id="foto" aria-label="Foto ampliada" data-ta="g_dlg">
-  <img alt="" id="grande">
-  <div class="barra">
-    <p id="legenda"></p>
-    <button type="button" id="ant" data-t="g_ant">Anterior</button>
-    <button type="button" id="prox" data-t="g_prox">Próxima</button>
-    <button type="button" id="fecha" data-t="g_fecha">Fechar</button>
+<dialog id="photo" aria-label="Foto ampliada" data-ta="g_dlg">
+  <img alt="" id="photo-large">
+  <div class="dialog-bar">
+    <p id="caption"></p>
+    <button type="button" id="prev" data-t="g_prev">Anterior</button>
+    <button type="button" id="next" data-t="g_next">Próxima</button>
+    <button type="button" id="close" data-t="g_close">Fechar</button>
   </div>
 </dialog>
 
 <script>
-// Cole aqui o endereço da página do jogo no itch.io. Vazio, o botão só avisa que a venda ainda não abriu.
+// itch.io page of the game. When empty, the buy button only says that sales are not open yet.
 const ITCH = "https://aerostudios.itch.io/trust-the-rust";
-// Cole aqui o convite do Discord. Vazio, o ícone só avisa que a comunidade abre em breve.
+// Discord invite. When empty, the icon only says that the community opens soon.
 const DISCORD = "https://discord.gg/UdGhByU2EG";
-// Preço em dólar. Com o endereço do itch.io acima preenchido, o site lê o preço e a promoção de lá sozinho,
-// e o cronômetro aparece enquanto a promoção durar. Este valor só vale até lá, ou se o itch.io não responder.
-let preco = 4.95, cheio = 0, fim = 0;
-// Preço pelo qual o jogo já foi vendido. Aparece riscado, sem prazo. Use 0 para não mostrar.
-const ANTIGO = 10;
-// Oferta de 1 hora por pessoa, contada da primeira visita (a hora fica guardada no localStorage).
-// CUPOM é o endereço da promoção com "Coupon code" criada no itch.io. Vazio, não há oferta.
-// Só liga se o preço normal no itch.io for maior que COM_CUPOM. Passada a hora, o site volta ao preço normal.
-const CUPOM = "", COM_CUPOM = 4.95;
-let naHora = false;
-const DOLAR = 5.68;                     // câmbio usado no "cerca de R$"
+// Price in USD. When ITCH is set, the site reads the price and any sale from itch.io by itself,
+// and the countdown shows while the sale lasts. This value is the fallback until itch.io answers.
+let price = 4.95, fullPrice = 0, endsAt = 0;
+// Price the game was sold for before. Shown struck through, with no deadline. Use 0 to hide it.
+const OLD_PRICE = 10;
+// One-hour offer per visitor, counted from the first visit (stored in localStorage).
+// COUPON is the URL of an itch.io sale with a "Coupon code". When empty, there is no offer.
+// It only starts if the regular itch.io price is above COUPON_PRICE. After the hour, the regular price is back.
+const COUPON = "", COUPON_PRICE = 4.95;
+let inFirstHour = false;
+const BRL_PER_USD = 5.68;                     // exchange rate used for the approximate price in BRL
 
 const EN = {
-  titulo: "Trust in the Rust | Explore planets freely. Fix the ship. Find your son.",
-  pular: "Skip to content", nav: "Sections", n1: "Worlds", n2: "Repairs", n3: "Screenshots", n4: "Buy",
-  lema: "Your son is missing. Your ship barely flies. Go anyway.",
-  olho: "Space adventure in alpha, for PC", sub: "Land on four planets in an old ship you repair yourself, part by part, following the letters your son left.",
-  manda: "On your phone? Send the link to your PC", manda_ok: "Link copied. Paste it wherever you open messages on your PC.",
+  title: "Trust in the Rust | Explore planets freely. Fix the ship. Find your son.",
+  skip: "Skip to content", nav: "Sections", n1: "Worlds", n2: "Repairs", n3: "Screenshots", n4: "Buy",
+  tagline: "Your son is missing. Your ship barely flies. Go anyway.",
+  eyebrow: "Space adventure in alpha, for PC", subhead: "Land on four planets in an old ship you repair yourself, part by part, following the letters your son left.",
+  send_link: "On your phone? Send the link to your PC", send_link_ok: "Link copied. Paste it wherever you open messages on your PC.",
   e_t: "From checkout to takeoff", e1t: "Pay on itch.io", e1: "Card or PayPal. The confirmation goes to your email.", e2t: "Download and extract", e2: "It is about 750 MB. Extract the .zip to a folder on your PC.", e3t: "Open it and play", e3: "Run TrustInTheRust.exe. If Windows says it does not know the game, click \"More info\", then \"Run anyway\".",
-  b_itch: "Buy and play", no_itch: "on itch.io", b_steam: "Coming soon",
+  b_itch: "Buy and play", on_itch: "on itch.io", b_steam: "Coming soon",
   h_t: "Icaro left, and he left letters along the way",
   h_1: "You are Orion. The Lighthouse, the light that makes travel between systems possible, has gone dark. Your son went after whoever put it out.",
   h_2: "To follow him you have a ship parked in a barn, two stubborn companions and a list of missing parts. The rest is somewhere in the scrap.",
-  m_t: "Explore four planets freely", m_1: "Spotted a ruin from the air? Land next to it. From there you go on foot, by hover bike or riding a creature.", m_abas: "Worlds",
+  m_t: "Explore four planets freely", m_1: "Spotted a ruin from the air? Land next to it. From there you go on foot, by hover bike or riding a creature.", m_tabs: "Worlds",
   m_verdel: "Tall grass, ruins and boars that charge without warning. When the lightning storm rolls in, run for shelter or harvest crystals for double.",
   m_cinzal: "Hot ground and falling ash. The beetles here are armored in front, so learn to get around them. Ice hurts them most.",
   m_nivea: "Snow as far as you can see and wolves that hunt in packs. Bring a thermal battery, because the blizzard will not wait.",
@@ -561,15 +561,15 @@ const EN = {
   v_1: "The Alvorada has a corridor, a cockpit and an engine, and you walk around it during the trip. If a part breaks mid-flight, somebody has to get up and fix it.",
   o2t: "Fight on the beat", o2: "Block at the right moment and the shot goes back to whoever fired it. Lightning, ember and ice change how each creature takes a hit.",
   o3t: "Bring people along", o3: "Suri and Bram look after the ship, argue about food and go down with you. You choose who takes each post.",
-  g_t: "Captured straight from the game", g_dlg: "Enlarged screenshot", g_ant: "Previous", g_prox: "Next", g_fecha: "Close",
-  dc: "Community on Discord", dc_breve: "The Discord opens soon.",
+  g_t: "Captured straight from the game", g_dlg: "Enlarged screenshot", g_prev: "Previous", g_next: "Next", g_close: "Close",
+  dc: "Community on Discord", dc_soon: "The Discord opens soon.",
   pc: "PC only, Windows 64-bit. It does not run on phones, tablets or in the browser.",
   a_trailer: "Game trailer", d7: "Status", d7v: "Alpha, still in development",
   g_h: "Other planets on the horizon", g_b: "Bosses", g_m: "Along the way",
-  a_hverdel: "Orion in a field on Verdel, with Cinzal huge in the sky between storm clouds", a_hnivea: "Orion in the snow of Nívea, with another planet behind the clouds", a_haurea: "Verdel showing behind a golden mountain on Áurea",
-  a_m1: "The Alvorada's engine open in the floor, with spark plugs, a fan, batteries and dials", a_conserto: "Wrench on a dead spark plug in the engine", a_abastecer: "Red jerrycan filling the engine's tank",
-  a_colosso: "The Colossus, a stone giant covered in plants, walks toward Orion", a_leviata: "The Leviathan, a giant fish of wood and bone, swims through space", a_devorador: "A Tide Devourer and a corsair ship among rocks, near a planet",
-  ver: "Watch the trailer",
+  a_horizon_verdel: "Orion in a field on Verdel, with Cinzal huge in the sky between storm clouds", a_horizon_nivea: "Orion in the snow of Nívea, with another planet behind the clouds", a_horizon_aurea: "Verdel showing behind a golden mountain on Áurea",
+  a_engine: "The Alvorada's engine open in the floor, with spark plugs, a fan, batteries and dials", a_repair: "Wrench on a dead spark plug in the engine", a_refuel: "Red jerrycan filling the engine's tank",
+  a_colossus: "The Colossus, a stone giant covered in plants, walks toward Orion", a_leviathan: "The Leviathan, a giant fish of wood and bone, swims through space", a_devourer: "A Tide Devourer and a corsair ship among rocks, near a planet",
+  watch: "Watch the trailer",
   r_t: "Fix the ship with your own hands", r_1: "The engine sits under the corridor floor. When it fails, you kneel down and sort it out part by part.",
   r1t: "Open the hatch", r1: "Lift the hatch and read the dials. They tell you what is wrong before the engine dies.",
   r2t: "Swap the burnt spark plug", r2: "Loosen it with the wrench, fit the new one and tighten it. Leave it loose and it will fail again mid-flight.",
@@ -578,220 +578,220 @@ const EN = {
   x_1: "The Alvorada is sitting in the barn, waiting for someone who can handle a wrench.", x_2: "I want to fix that ship",
   i1: "Four planets to explore on foot, by hover bike or riding a creature", i2: "A whole ship to fly and repair part by part", i3: "Giant bosses on land and in space", i4: "Plays offline, in English or Portuguese",
   fx_3: "New price", fx_1: "On sale", fx_2: "Ends in",
-  t_d: "days", t_h: "hours", t_m: "min", t_s: "sec", sobe: "On sale. Back to {p} in",
-  q_t: "Before you buy", q1: "Will it run on my PC?", q1r: "You need 64-bit Windows and a graphics card with Vulkan. We tested it on an NVIDIA GeForce GTX 1080. We have not tested weaker cards yet.",
-  q2: "Is the game finished?", q2r: "Not yet. This is an alpha: you can play it, but you may run into bugs and things that will still change. Tell us on Discord what you think and what broke.",
-  q3: "Are there in-game purchases?", q3r: "No. You earn the in-game money by playing, selling cargo and scrap.",
-  q4: "How much space does it take?", q4r: "The download is about 750 MB. Keep 2 GB free to download and extract it.",
-  q5: "Can I use a gamepad?", q5r: "Yes. It works with a gamepad or with keyboard and mouse.",
-  c_nota: "Price in US dollars, charged by itch.io.",
+  t_d: "days", t_h: "hours", t_m: "min", t_s: "sec", sale_back: "On sale. Back to {p} in",
+  q_t: "Before you buy", q1: "Will it run on my PC?", q1a: "You need 64-bit Windows and a graphics card with Vulkan. We tested it on an NVIDIA GeForce GTX 1080. We have not tested weaker cards yet.",
+  q2: "Is the game finished?", q2a: "Not yet. This is an alpha: you can play it, but you may run into bugs and things that will still change. Tell us on Discord what you think and what broke.",
+  q3: "Are there in-game purchases?", q3a: "No. You earn the in-game money by playing, selling cargo and scrap.",
+  q4: "How much space does it take?", q4a: "The download is about 750 MB. Keep 2 GB free to download and extract it.",
+  q5: "Can I use a gamepad?", q5a: "Yes. It works with a gamepad or with keyboard and mouse.",
+  c_note: "Price in US dollars, charged by itch.io.",
   f: "A game by Aero Studios", d0: "Studio",
   d1: "System", d1v: "PC only, Windows 64-bit", d2: "Players", d2v: "One", d3: "Controls", d3v: "Keyboard and mouse, or gamepad",
   d4: "Languages", d4v: "Portuguese and English", d5: "Camera", d5v: "First or third person", d6: "Tested on",
-  aviso: "Not on sale yet. ", aviso_l: "Join the Discord to hear first",
-  a_farol: "The Lighthouse, a white tower on an island floating in space, with the Alvorada parked beside it",
+  notice: "Not on sale yet. ", notice_link: "Join the Discord to hear first",
+  a_lighthouse: "The Lighthouse, a white tower on an island floating in space, with the Alvorada parked beside it",
   a_restal: "Orion seen from behind in the square of Restal, a village of wood and brick houses on a rust-colored planet",
   a_verdel: "Green field in Verdel with a thorn boar in the distance", a_cinzal: "Orange plain in Cinzal with a giant armored beetle",
   a_nivea: "Snow and mountains in Nívea with a frost wolf ahead", a_aurea: "Square in Porto Lume, Áurea, with a tower, market stalls and pink trees",
-  a_cabine: "Cockpit with a wooden dashboard, round dials and hanging lanterns", a_corredor: "Ship corridor with wooden arches, a green rug and lanterns",
-  a_voo: "The Alvorada flying over the rivers of Verdel", a_moto: "Bird-shaped hover bike in front of the ship's barn", a_luta: "Orion hits a Hollow with his sword",
-  a_orion: "Orion facing the mountains of Nívea", a_rainha: "Wreck of a giant ship with a crowned swan's head, drifting near a planet", a_salao: "Luxury lounge aboard the Soberana, with a piano, a fountain and stained glass"
+  a_cockpit: "Cockpit with a wooden dashboard, round dials and hanging lanterns", a_corridor: "Ship corridor with wooden arches, a green rug and lanterns",
+  a_flight: "The Alvorada flying over the rivers of Verdel", a_hoverbike: "Bird-shaped hover bike in front of the ship's barn", a_fight: "Orion hits a Hollow with his sword",
+  a_orion: "Orion facing the mountains of Nívea", a_queen: "Wreck of a giant ship with a crowned swan's head, drifting near a planet", a_lounge: "Luxury lounge aboard the Soberana, with a piano, a fountain and stained glass"
 };
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-const calmo = matchMedia("(prefers-reduced-motion: reduce)");
-// fundo amarelo sob a aba escolhida
-function pinta() {
-  const b = $("[role=tab][aria-selected=true]"), p = $("#pilula");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+// yellow background under the selected tab
+function paintPill() {
+  const b = $("[role=tab][aria-selected=true]"), p = $("#pill");
   p.style.width = b.offsetWidth + "px"; p.style.height = b.offsetHeight + "px"; p.style.translate = b.offsetLeft + "px " + b.offsetTop + "px";
 }
-addEventListener("resize", pinta); document.fonts?.ready.then(pinta);
+addEventListener("resize", paintPill); document.fonts?.ready.then(paintPill);
 
-// idioma: guarda o português que já está na página
-const PT = { titulo: document.title, dc_breve: "O Discord abre em breve.", aviso: "A venda ainda não abriu. ", aviso_l: "Entre no Discord e saiba primeiro", sobe: "Em promoção. Volta para {p} em", manda_ok: "Link copiado. Cole onde você abre mensagens no PC." };
+// language: keep the Portuguese text that is already on the page
+const PT = { title: document.title, dc_soon: "O Discord abre em breve.", notice: "A venda ainda não abriu. ", notice_link: "Entre no Discord e saiba primeiro", sale_back: "Em promoção. Volta para {p} em", send_link_ok: "Link copiado. Cole onde você abre mensagens no PC." };
 $$("[data-t]").forEach(e => PT[e.dataset.t] = e.textContent);
 $$("[data-ta]").forEach(e => PT[e.dataset.ta] = e.getAttribute("aria-label"));
 $$("[data-tt]").forEach(e => PT[e.dataset.tt] = e.alt);
-let lingua = "pt";
-function avisa(e) {
-  const D = lingua === "pt" ? PT : EN, a = document.createElement("a");
-  Object.assign(a, { href: DISCORD, target: "_blank", rel: "noopener", textContent: D.aviso_l });
-  e.replaceChildren(D.aviso, a);
+let lang = "pt";
+function showNotice(e) {
+  const D = lang === "pt" ? PT : EN, a = document.createElement("a");
+  Object.assign(a, { href: DISCORD, target: "_blank", rel: "noopener", textContent: D.notice_link });
+  e.replaceChildren(D.notice, a);
 }
-const dolar = n => "US$ " + (lingua === "pt" ? n.toFixed(2).replace(".", ",") : n.toFixed(2));
-const ligado = () => cheio > preco && fim > Date.now();
-function primeiraHora() {
-  if (!CUPOM || preco <= COM_CUPOM) return;
+const formatUsd = n => "US$ " + (lang === "pt" ? n.toFixed(2).replace(".", ",") : n.toFixed(2));
+const saleActive = () => fullPrice > price && endsAt > Date.now();
+function startFirstHour() {
+  if (!COUPON || price <= COUPON_PRICE) return;
   let t;
-  try { t = +localStorage.getItem("primeira-visita"); if (!t) localStorage.setItem("primeira-visita", t = Date.now()); } catch { return; }
+  try { t = +localStorage.getItem("first-visit"); if (!t) localStorage.setItem("first-visit", t = Date.now()); } catch { return; }
   if (t + 36e5 <= Date.now()) return;
-  cheio = preco; preco = COM_CUPOM; fim = t + 36e5; naHora = true;
-  $$("[data-itch]").forEach(a => a.href = CUPOM);
+  fullPrice = price; price = COUPON_PRICE; endsAt = t + 36e5; inFirstHour = true;
+  $$("[data-itch]").forEach(a => a.href = COUPON);
 }
-function conta() {
-  if (naHora && !ligado()) {            // acabou a hora desta pessoa
-    naHora = false; preco = cheio;
+function tick() {
+  if (inFirstHour && !saleActive()) {            // this visitor's hour is over
+    inFirstHour = false; price = fullPrice;
     $$("[data-itch]").forEach(a => a.href = ITCH + "/purchase");
-    traduz(lingua); return;
+    translate(lang); return;
   }
-  // sem promoção com prazo, o riscado é o preço antigo e o relógio fica escondido
-  const riscado = ligado() ? cheio : ANTIGO > preco ? ANTIGO : 0;
-  $("#faixa").hidden = $("#antes").hidden = !riscado;
-  document.documentElement.classList.toggle("promo", !!riscado);
-  $$("[data-cheio]").forEach(e => { e.hidden = !riscado; e.textContent = dolar(riscado); });
-  // em português, o preço riscado também mostra o valor aproximado em reais
-  if (lingua === "pt") $("#antes s").textContent += ` (cerca de R$ ${Math.round(riscado * DOLAR)})`;
-  $("#relogio").hidden = !ligado(); $("#fx-novo").hidden = ligado();
-  $$(".com-prazo").forEach(e => e.hidden = !ligado());
-  if (!ligado()) return;
-  $("#relogio-texto").textContent = (lingua === "pt" ? PT : EN).sobe.replace("{p}", dolar(cheio));
-  const t = Math.floor((fim - Date.now()) / 1000), dd = n => String(Math.floor(n)).padStart(2, "0");
-  $("#faixa-tempo").textContent = (t >= 86400 ? Math.floor(t / 86400) + "d " : "") + [t / 3600 % 24, t / 60 % 60, t % 60].map(dd).join(":");
-  [t / 86400, t / 3600 % 24, t / 60 % 60, t % 60].forEach((n, i) => $(`[data-r="${i}"]`).textContent = dd(n));
+  // without a timed sale, the struck price is the old one and the countdown stays hidden
+  const struckPrice = saleActive() ? fullPrice : OLD_PRICE > price ? OLD_PRICE : 0;
+  $("#promo-bar").hidden = $("#old-price").hidden = !struckPrice;
+  document.documentElement.classList.toggle("promo", !!struckPrice);
+  $$("[data-full-price]").forEach(e => { e.hidden = !struckPrice; e.textContent = formatUsd(struckPrice); });
+  // in Portuguese, the struck price also shows the approximate value in BRL
+  if (lang === "pt") $("#old-price s").textContent += ` (cerca de R$ ${Math.round(struckPrice * BRL_PER_USD)})`;
+  $("#countdown").hidden = !saleActive(); $("#promo-new").hidden = saleActive();
+  $$(".timed").forEach(e => e.hidden = !saleActive());
+  if (!saleActive()) return;
+  $("#countdown-text").textContent = (lang === "pt" ? PT : EN).sale_back.replace("{p}", formatUsd(fullPrice));
+  const t = Math.floor((endsAt - Date.now()) / 1000), pad = n => String(Math.floor(n)).padStart(2, "0");
+  $("#promo-time").textContent = (t >= 86400 ? Math.floor(t / 86400) + "d " : "") + [t / 3600 % 24, t / 60 % 60, t % 60].map(pad).join(":");
+  [t / 86400, t / 3600 % 24, t / 60 % 60, t % 60].forEach((n, i) => $(`[data-part="${i}"]`).textContent = pad(n));
 }
-const zona = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-const brasil = /^(Brazil\/|America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Belem|Maceio|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Santarem|Araguaina|Noronha|Eirunepe)$)/.test(zona);
-function traduz(l) {
-  lingua = l;
+const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+const inBrazil = /^(Brazil\/|America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Belem|Maceio|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Santarem|Araguaina|Noronha|Eirunepe)$)/.test(timeZone);
+function translate(l) {
+  lang = l;
   const D = l === "pt" ? PT : EN;
-  requestAnimationFrame(() => pinta());
+  requestAnimationFrame(() => paintPill());
   document.documentElement.lang = l === "pt" ? "pt-BR" : "en";
-  document.title = D.titulo;
+  document.title = D.title;
   $$("[data-t]").forEach(e => e.textContent = D[e.dataset.t]);
   $$("[data-ta]").forEach(e => e.setAttribute("aria-label", D[e.dataset.ta]));
   $$("[data-tt]").forEach(e => e.alt = D[e.dataset.tt]);
-  $$("[data-preco]").forEach(e => e.textContent = dolar(preco));
-  $("[data-t=c_nota]").textContent = D.c_nota.replace("{r}", Math.round(preco * DOLAR));
-  $$("[data-aviso]").forEach(e => { if (e.textContent) ITCH ? e.textContent = "" : avisa(e); });
-  conta();
-  const b = $("#lingua");
+  $$("[data-price]").forEach(e => e.textContent = formatUsd(price));
+  $("[data-t=c_note]").textContent = D.c_note.replace("{r}", Math.round(price * BRL_PER_USD));
+  $$("[data-notice]").forEach(e => { if (e.textContent) ITCH ? e.textContent = "" : showNotice(e); });
+  tick();
+  const b = $("#lang-toggle");
   b.textContent = l === "pt" ? "EN" : "PT";
   b.lang = l === "pt" ? "en" : "pt-BR";
   b.setAttribute("aria-label", l === "pt" ? "Switch to English" : "Mudar para português");
 }
-$("#lingua").onclick = () => { const f = () => traduz(lingua === "pt" ? "en" : "pt"); document.startViewTransition && !calmo.matches ? document.startViewTransition(f) : f(); };
-traduz(/^pt/i.test(navigator.language) || brasil ? "pt" : "en");
+$("#lang-toggle").onclick = () => { const f = () => translate(lang === "pt" ? "en" : "pt"); document.startViewTransition && !reducedMotion.matches ? document.startViewTransition(f) : f(); };
+translate(/^pt/i.test(navigator.language) || inBrazil ? "pt" : "en");
 
-// compra
+// purchase
 $$("[data-itch]").forEach(a => {
   if (ITCH) {
     a.href = ITCH + "/purchase"; a.target = "_blank"; a.rel = "noopener";
-    // no computador o pagamento abre numa janela por cima; se o navegador bloquear, vale o link
+    // on desktop the checkout opens in a popup; if the browser blocks it, the link still works
     a.onclick = ev => {
-      if (naHora || innerWidth < 861 || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+      if (inFirstHour || innerWidth < 861 || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
       const w = window.open(ITCH + "/purchase?popup=1", "purchase", `width=680,height=560,left=${(screen.width - 680) / 2},top=${(screen.height - 560) / 2}`);
       if (w) { ev.preventDefault(); w.focus(); }
     };
     return;
   }
-  a.onclick = ev => { ev.preventDefault(); avisa($("[data-aviso]", a.closest("section"))); };
+  a.onclick = ev => { ev.preventDefault(); showNotice($("[data-notice]", a.closest("section"))); };
 });
-setInterval(conta, 1000);
+setInterval(tick, 1000);
 if (ITCH) fetch(ITCH + "/data.json").then(r => r.json()).then(d => {
   const n = t => parseFloat(String(t).replace(/[^\d.]/g, "")) || 0;
   if (!/^\$/.test(d.price)) return;
-  preco = n(d.price);
-  if (d.sale) { cheio = n(d.original_price); fim = Date.parse(d.sale.end_date.replace(" ", "T") + "Z"); }
-  else primeiraHora();
-  traduz(lingua);
+  price = n(d.price);
+  if (d.sale) { fullPrice = n(d.original_price); endsAt = Date.parse(d.sale.end_date.replace(" ", "T") + "Z"); }
+  else startFirstHour();
+  translate(lang);
 }).catch(() => {});
 
-// quem abriu no celular manda o link para jogar no PC
-$("#manda").onclick = async () => {
+// phone visitors send themselves the link to play on a PC
+$("#send-link").onclick = async () => {
   const url = location.origin + location.pathname;
   try {
     if (navigator.share) return await navigator.share({ title: "Trust in the Rust", url });
     await navigator.clipboard.writeText(url);
-    $(".capa [data-aviso]").textContent = (lingua === "pt" ? PT : EN).manda_ok;
+    $(".hero [data-notice]").textContent = (lang === "pt" ? PT : EN).send_link_ok;
   } catch { }
 };
 
-// barra de compra do celular: some quando já há um botão de compra na tela
-const naTela = new Set();
-const barra = new IntersectionObserver(L => { L.forEach(e => naTela[e.isIntersecting ? "add" : "delete"](e.target)); $("#fixa").classList.toggle("on", !naTela.size); });
-[$(".capa .botoes"), $("#comprar"), $(".meio")].forEach(e => barra.observe(e));
+// mobile buy bar: hides while another buy button is on screen
+const onScreen = new Set();
+const stickyObserver = new IntersectionObserver(L => { L.forEach(e => onScreen[e.isIntersecting ? "add" : "delete"](e.target)); $("#sticky-buy").classList.toggle("on", !onScreen.size); });
+[$(".hero .buttons"), $("#buy"), $(".mid-cta")].forEach(e => stickyObserver.observe(e));
 
-// comunidade
+// community
 if (DISCORD) Object.assign($("#discord"), { href: DISCORD, target: "_blank", rel: "noopener" });
-else $("#discord").onclick = ev => { ev.preventDefault(); $("#dc-aviso").textContent = (lingua === "pt" ? PT : EN).dc_breve; setTimeout(() => $("#dc-aviso").textContent = "", 4000); };
+else $("#discord").onclick = ev => { ev.preventDefault(); $("#dc-notice").textContent = (lang === "pt" ? PT : EN).dc_soon; setTimeout(() => $("#dc-notice").textContent = "", 4000); };
 
-// topo escuro depois da capa
-const topo = () => $(".topo").classList.toggle("cheio", scrollY > 40);
-addEventListener("scroll", topo, { passive: true }); topo();
+// solid header after the hero
+const updateHeader = () => $(".site-header").classList.toggle("solid", scrollY > 40);
+addEventListener("scroll", updateHeader, { passive: true }); updateHeader();
 
-// abas dos mundos
-const abas = $$("[role=tab]");
-function mundo(i) {
-  abas.forEach((b, k) => {
+// world tabs
+const tabs = $$("[role=tab]");
+function selectWorld(i) {
+  tabs.forEach((b, k) => {
     const on = k === i, id = b.id.slice(2);
     b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1;
     $("#p-" + id).hidden = !on;
-    $(`[data-m=${id}]`).classList.toggle("on", on);
+    $(`[data-world=${id}]`).classList.toggle("on", on);
   });
-  pinta();
+  paintPill();
 }
-abas.forEach((b, i) => {
-  b.onclick = () => mundo(i);
+tabs.forEach((b, i) => {
+  b.onclick = () => selectWorld(i);
   b.onkeydown = ev => {
     const p = { ArrowRight: 1, ArrowLeft: -1 }[ev.key];
     if (!p) return;
-    const n = (i + p + abas.length) % abas.length;
-    mundo(n); abas[n].focus();
+    const n = (i + p + tabs.length) % tabs.length;
+    selectWorld(n); tabs[n].focus();
   };
 });
 
 // trailer
-const video = $("#trailer"), tocar = $("#tocar");
-video.controls = false;                 // os controles entram quando o trailer começa
-tocar.onclick = () => { video.play(); video.focus(); };
-video.onplay = () => { video.controls = tocar.hidden = true; };
-video.onended = () => { video.controls = tocar.hidden = false; video.load(); };
+const video = $("#trailer"), playButton = $("#play");
+video.controls = false;                 // controls appear once the trailer starts
+playButton.onclick = () => { video.play(); video.focus(); };
+video.onplay = () => { video.controls = playButton.hidden = true; };
+video.onended = () => { video.controls = playButton.hidden = false; video.load(); };
 
-// entradas: cada bloco aparece uma vez, os vizinhos em sequência
-const olho = new IntersectionObserver(L => {
-  L.filter(e => e.isIntersecting).forEach((e, i) => { e.target.style.setProperty("--i", i); e.target.classList.add("visto"); olho.unobserve(e.target); });
+// reveals: each block shows once, neighbours in sequence
+const revealObserver = new IntersectionObserver(L => {
+  L.filter(e => e.isIntersecting).forEach((e, i) => { e.target.style.setProperty("--i", i); e.target.classList.add("seen"); revealObserver.unobserve(e.target); });
 }, { rootMargin: "0px 0px -8% 0px" });
-$$(".vem, .corta").forEach(e => olho.observe(e));
+$$(".reveal, .reveal-clip").forEach(e => revealObserver.observe(e));
 
-// conserto: a foto acompanha a etapa no meio da tela
-const passos = $$(".passos li"), motor = $(".motor"), largo = matchMedia("(min-width: 861px)");
-let guarda;
-function vigia() {
-  guarda?.disconnect();
-  guarda = new IntersectionObserver(L => L.forEach(e => {
+// repair: the picture follows the step in the middle of the screen
+const steps = $$(".steps li"), engine = $(".engine"), wide = matchMedia("(min-width: 861px)");
+let stepObserver;
+function watchSteps() {
+  stepObserver?.disconnect();
+  stepObserver = new IntersectionObserver(L => L.forEach(e => {
     if (!e.isIntersecting) return;
-    const n = passos.indexOf(e.target);
-    motor.dataset.passo = n;
-    passos.forEach((p, i) => p.classList.toggle("on", i === n));
-    $$("img", motor).forEach((m, i) => m.classList.toggle("on", i === n));
-  }), { rootMargin: largo.matches ? "-50% 0px -50% 0px" : "-68% 0px -32% 0px" });
-  passos.forEach(p => guarda.observe(p));
+    const n = steps.indexOf(e.target);
+    engine.dataset.step = n;
+    steps.forEach((p, i) => p.classList.toggle("on", i === n));
+    $$("img", engine).forEach((m, i) => m.classList.toggle("on", i === n));
+  }), { rootMargin: wide.matches ? "-50% 0px -50% 0px" : "-68% 0px -32% 0px" });
+  steps.forEach(p => stepObserver.observe(p));
 }
-largo.onchange = vigia; vigia();
+wide.onchange = watchSteps; watchSteps();
 
-// menu: risca a seção que está na tela
-const menu = $$(".topo nav a");
-const onde = new IntersectionObserver(L => L.forEach(e => {
+// menu: underline the section on screen
+const menu = $$(".site-header nav a");
+const sectionObserver = new IntersectionObserver(L => L.forEach(e => {
   const a = menu.find(m => m.hash === "#" + e.target.id);
   e.isIntersecting ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
 }), { rootMargin: "-45% 0px -55% 0px" });
-menu.forEach(a => onde.observe($(a.hash)));
+menu.forEach(a => sectionObserver.observe($(a.hash)));
 
-// fotos ampliadas
-const fotos = $$(".grade img"), dlg = $("#foto");
-let vez = 0;
-function mostra(i) {
-  vez = (i + fotos.length) % fotos.length;
-  const G = $("#grande"); G.classList.remove("troca"); G.offsetWidth; G.classList.add("troca");
-  $("#grande").src = fotos[vez].getAttribute("src").replace("-800", "-1600");
-  $("#grande").alt = $("#legenda").textContent = fotos[vez].alt;
+// enlarged photos
+const photos = $$(".photo-grid img"), dlg = $("#photo");
+let current = 0;
+function showPhoto(i) {
+  current = (i + photos.length) % photos.length;
+  const G = $("#photo-large"); G.classList.remove("swap"); G.offsetWidth; G.classList.add("swap");
+  $("#photo-large").src = photos[current].getAttribute("src").replace("-800", "-1600");
+  $("#photo-large").alt = $("#caption").textContent = photos[current].alt;
 }
-$$(".grade button").forEach((b, i) => b.onclick = () => { mostra(i); dlg.showModal(); });
-$("#ant").onclick = () => mostra(vez - 1);
-$("#prox").onclick = () => mostra(vez + 1);
-$("#fecha").onclick = () => dlg.close();
+$$(".photo-grid button").forEach((b, i) => b.onclick = () => { showPhoto(i); dlg.showModal(); });
+$("#prev").onclick = () => showPhoto(current - 1);
+$("#next").onclick = () => showPhoto(current + 1);
+$("#close").onclick = () => dlg.close();
 dlg.onclick = ev => { if (ev.target === dlg) dlg.close(); };
-dlg.onkeydown = ev => { if (ev.key === "ArrowRight") mostra(vez + 1); if (ev.key === "ArrowLeft") mostra(vez - 1); };
+dlg.onkeydown = ev => { if (ev.key === "ArrowRight") showPhoto(current + 1); if (ev.key === "ArrowLeft") showPhoto(current - 1); };
 </script>
 </body>
 </html>
