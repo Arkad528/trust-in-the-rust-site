@@ -510,6 +510,11 @@ const DISCORD = "https://discord.gg/UdGhByU2EG";
 // Preço em dólar. Com o endereço do itch.io acima preenchido, o site lê o preço e a promoção de lá sozinho,
 // e o cronômetro aparece enquanto a promoção durar. Este valor só vale até lá, ou se o itch.io não responder.
 let preco = 4.95, cheio = 0, fim = 0;
+// Oferta de 1 hora por pessoa, contada da primeira visita (a hora fica guardada no localStorage).
+// CUPOM é o endereço da promoção com "Coupon code" criada no itch.io. Vazio, não há oferta.
+// Só liga se o preço normal no itch.io for maior que COM_CUPOM. Passada a hora, o site volta ao preço normal.
+const CUPOM = "", COM_CUPOM = 4.95;
+let naHora = false;
 const DOLAR = 5.68;                     // câmbio usado no "cerca de R$"
 
 const EN = {
@@ -588,7 +593,20 @@ function avisa(e) {
 }
 const dolar = n => "US$ " + (lingua === "pt" ? n.toFixed(2).replace(".", ",") : n.toFixed(2));
 const ligado = () => cheio > preco && fim > Date.now();
+function primeiraHora() {
+  if (!CUPOM || preco <= COM_CUPOM) return;
+  let t;
+  try { t = +localStorage.getItem("primeira-visita"); if (!t) localStorage.setItem("primeira-visita", t = Date.now()); } catch { return; }
+  if (t + 36e5 <= Date.now()) return;
+  cheio = preco; preco = COM_CUPOM; fim = t + 36e5; naHora = true;
+  $$("[data-itch]").forEach(a => a.href = CUPOM);
+}
 function conta() {
+  if (naHora && !ligado()) {            // acabou a hora desta pessoa
+    naHora = false; preco = cheio;
+    $$("[data-itch]").forEach(a => a.href = ITCH + "/purchase");
+    traduz(lingua); return;
+  }
   $("#relogio").hidden = $("#faixa").hidden = $("#antes").hidden = !ligado();
   document.documentElement.classList.toggle("promo", ligado());
   if (!ligado()) return;
@@ -629,7 +647,7 @@ $$("[data-itch]").forEach(a => {
     a.href = ITCH + "/purchase"; a.target = "_blank"; a.rel = "noopener";
     // no computador o pagamento abre numa janela por cima; se o navegador bloquear, vale o link
     a.onclick = ev => {
-      if (innerWidth < 861 || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+      if (naHora || innerWidth < 861 || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
       const w = window.open(ITCH + "/purchase?popup=1", "purchase", `width=680,height=560,left=${(screen.width - 680) / 2},top=${(screen.height - 560) / 2}`);
       if (w) { ev.preventDefault(); w.focus(); }
     };
@@ -643,6 +661,7 @@ if (ITCH) fetch(ITCH + "/data.json").then(r => r.json()).then(d => {
   if (!/^\$/.test(d.price)) return;
   preco = n(d.price);
   if (d.sale) { cheio = n(d.original_price); fim = Date.parse(d.sale.end_date.replace(" ", "T") + "Z"); }
+  else primeiraHora();
   traduz(lingua);
 }).catch(() => {});
 
