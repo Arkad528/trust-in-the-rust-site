@@ -95,6 +95,14 @@ p { text-wrap: pretty; max-width: 62ch; }
 .tocar:active { scale: .97; }
 .tocar[hidden] { display: none; }
 
+@media (min-width: 861px) {
+  .capa { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(28px, 3.4vw, 48px) clamp(28px, 4vw, 64px); align-items: center; }
+  .nome { grid-column: 1 / -1; }
+  .tela, .chamada { margin-top: 0; }
+  .chamada { grid-template-columns: minmax(0, 1fr); }
+  .tocar { top: 50%; }
+}
+
 /* movimento */
 @keyframes sobe { from { translate: 0 105%; } }
 @keyframes entra { from { opacity: 0; translate: 0 26px; } }
@@ -259,7 +267,7 @@ footer { padding: 36px var(--lado) 44px; display: flex; flex-wrap: wrap; gap: 8p
   footer { padding-bottom: 104px; }
 }
 @media (max-width: 600px) and (orientation: portrait) {
-  .tela { aspect-ratio: 9 / 16; width: min(100%, calc((100svh - 104px) * 9 / 16)); align-self: center; }
+  .tela { aspect-ratio: 9 / 16; width: min(100%, calc(58svh * 9 / 16)); align-self: center; }
   .tocar { white-space: nowrap; top: 50%; }
 }
 @media (prefers-reduced-motion: reduce) {
